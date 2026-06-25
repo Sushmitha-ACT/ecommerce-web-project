@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>shopeEase</title>
+    <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <div class="logo">
+      <i class="fa-solid fa-bag-shopping" style="font-size: 30px;"></i>
+      <h2>ShopEase</h2>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a class="active" href="categories.html">Categories</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact us</a>
+    </div>
+    <div class="search-box">
+        <input type="text"
+              id="searchInput"
+              placeholder="Search products...">
+        <i class="fa-solid fa-magnifying-glass"></i>
+    </div>
+    <div class="user-container" onclick="window.location.href='user.html'">
+    <i class="fa-solid fa-user"></i>
+</div>
+    <div class="cart-container" onclick="window.location.href='cart.html'">
+    <i class="fa-solid fa-cart-shopping"></i>
+    <span id="cart-count">0</span>
+</div>
+  </nav>
+
+<section class="hero">
+    <div class="hero-text">
+            <h4>NEW COLLECTION</h4>
+            <h1>Discover Style <br> That Inspires</h1>
+            <p>
+                Explore the latest trends in fashion,
+                electronics, and lifestyle.
+            </p>
+
+            <button class="shop-btn" style="color: white; background: #df0b0b;"><b>Shop Now</b></button>
+            <button style="color:rgb(255, 0, 0); background-color: #ffffff;"><b>Explore Collection</b></button>
+        </div>
+</section>
+
+<section class="features">
+
+    <div class="feature">
+        <i class="fa-solid fa-truck"></i>
+        <div>
+            <h3>Free Shipping</h3>
+            <p>On orders over $50</p>
+        </div>
+    </div>
+
+    <div class="feature">
+        <i class="fa-solid fa-shield"></i>
+        <div>
+            <h3>Secure Payment</h3>
+            <p>100% secure checkout</p>
+        </div>
+    </div>
+
+    <div class="feature">
+        <i class="fa-solid fa-arrow-rotate-left" ></i>
+        <div>
+            <h3>Easy Returns</h3>
+            <p>30-day return policy</p>
+        </div>
+    </div>
+
+    <div class="feature" >
+        <i class="fa-solid fa-headset"></i>
+        <div>
+            <h3>24/7 Support</h3>
+            <p>Dedicated support</p>
+        </div>
+    </div>
+
+</section>
+
+<section class="categories">
+
+     <div class="category-header">
+        <h2>Shop By Category</h2>
+        <a href="categories.html">View All Categories</a>
+    </div>
+
+
+    <div class="category-container">
+
+        <div class="category-card">
+            <img src="mens.png" alt="">
+            <h3>Men's Fashion</h3>
+        </div>
+
+        <div class="category-card">
+            <img src="womens.jpg" alt="">
+            <h3>Women's Fashion</h3>
+        </div>
+
+        <div class="category-card">
+            <img src="electronics.jpg" alt="">
+            <h3>Electronics</h3>
+        </div>
+
+       <div class="category-card">
+        <img src="beauty.jpg" alt=" ">
+        <h3>Beauty products</h3>
+       </div>
+
+       <div class="category-card">
+        <div class="product-image"><img src="shoes.webp" alt=" "></div>
+        <h3>Shoes</h3>
+       </div>
+
+       <div class="category-card">
+        <img src="jewellery.jpg" alt=" ">
+        <h3>Jewellery</h3>
+       </div>
+       
+       <div class="category-card">
+        <img src="mobile.jpg" alt=" ">
+        <h3>Mobile Phones</h3>
+       </div>
+
+    </div>
+</section>
+
+<section class="products">
+
+    <div class="product-header">
+        <h2>Featured Products</h2>
+        <a href="products.html">View All Products</a>
+    </div>
+
+    <div class="product-container">
+
+    </div>
+
+</section>
+
+<div class="product-container">
+    <!-- Product 1 -->
+     <div class="product-card"
+onclick='openProduct({
+    id:1,
+    name:"Smart Watch Series 8",
+    price:5000,
+    oldPrice:7000,
+    rating:4,
+    description:"Apple Watch Series 8 [GPS, 41mm] - Midnight Aluminum Case with Midnight Sport Band, M/L (Renewed)",
+    images:["watch.jpg","https://m.media-amazon.com/images/I/81MRKfgwP7L._SL1500_.jpg","https://m.media-amazon.com/images/I/71rGjnLsmJL._SL1500_.jpg","https://m.media-amazon.com/images/I/71tQWQvRzjL._SL1500_.jpg"],
+    features: [
+    "Operating System - Proprietary RTOS",
+    "Memory Storage Capacity - 512 MB",
+    "Special Feature - Heart Rate Monitor",
+    "Battery Capacity - 10 Amp Hours",
+    "Connectivity Technology - Bluetooth"
+]
+})'>
+
+    <div class="wishlist">
+        <i class="fa-regular fa-heart" onclick="event.stopPropagation(); toggleHeart(this)"></i>
+    </div>
+
+    <div class="product-image">
+        <img src="watch.jpg" alt="Smart Watch">
+    </div>
+
+    <h3>Smart Watch Series 8</h3>
+
+    <p class="product-desc">
+        Apple Watch Series 8 [GPS, 41mm] - Midnight Aluminum Case with Midnight Sport Band, M/L (Renewed)
+    </p>
+
+    <div class="product-footer">
+        <div class="price-rating-row">
+            <div class="price-section">
+                <span class="new-price">₹5000</span>
+                <span class="old-price">₹7000</span>
+            </div>
+
+            <div class="rating-row">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star-half-stroke"></i>
+                <i class="fa-regular fa-star"></i>
+            </div>
+        </div>
+
+        <button class="cart-btn"
+                onclick="event.stopPropagation()">
+            Add to cart
+        </button>
+    </div>
+
+</div>
+
+     <!-- Product 2 -->
+        <div class="product-card"
+    onclick='openProduct({
+        id:2,
+        name:"Noise Airwave Max 6 Wireless Bluetooth Headphones (2026 Launch), Hi-Res LDAC Audio, Adaptive ANC 45dB, 120H Battery, Low Latency 80ms, Deep Bass, Over-Ear Noise Cancelling Headphones (Carbon Black)",
+        price:1500,
+        oldPrice:2000,
+        rating:4,
+        description:"Hybrid Active Noise Cancelling Bluetooth 6.0 Headphones 120H Long Playtime",
+        images:["https://m.media-amazon.com/images/I/61fLNgXTxVL._SL1500_.jpg","https://m.media-amazon.com/images/I/61vNmDakqVL._SL1500_.jpg","https://m.media-amazon.com/images/I/71qURLuvpPL._SL1500_.jpg","https://m.media-amazon.com/images/I/6106o27h+pL._SL1500_.jpg"],
+        features: [
+    "Brand - Noise",
+    "Colour - Carbon Black",
+    "Ear Placement - Over Ear",
+    "Form Factor - Over Ear",
+    "Noise Control - Active Noise Cancellation"
+]
+    })'>
+
+    <div class="wishlist">
+        <i class="fa-regular fa-heart"
+           onclick="event.stopPropagation(); toggleHeart(this)"></i>
+    </div>
+
+    <div class="product-image">
+        <img src="https://m.media-amazon.com/images/I/61fLNgXTxVL._SL1500_.jpg" alt="">
+    </div>
+
+    <h3>Noise Airwave Max 6 Wireless Bluetooth Headphones (2026 Launch), Hi-Res LDAC Audio, Adaptive ANC 45dB, 120H Battery, Low Latency 80ms, Deep Bass, Over-Ear Noise Cancelling Headphones (Carbon Black)</h3>
+
+    <p class="product-desc">
+        Hybrid Active Noise Cancelling Bluetooth 6.0 Headphones 120H Long Playtime
+    </p>
+
+    <div class="product-footer">
+
+        <div class="price-rating-row">
+
+            <div class="price-section">
+                 <span class="new-price">₹1500</span>
+                <span class="old-price">₹2000</span>
+            </div>
+
+            <div class="rating-row">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-regular fa-star"></i>
+            </div>
+
+        </div>
+
+        <button class="cart-btn"
+                onclick="event.stopPropagation()">
+            Add to cart
+        </button>
+
+    </div>
+
+</div>
+
+    <!-- Product 3 -->
+<div class="product-card"
+    onclick='openProduct({
+        id:3,
+        name:"HOEXL 42L Expandable Laptop Backpack- Premium Laptop Backpacks for Men, Women for Travel, School, College - Tech Bag with USB,17 inch Laptop Bags, Multipurpose Smart Bag",
+        price:2500,
+        rating:4,
+        description:" Spacious 42L expandable laptop backpack with a 17-inch laptop compartment, USB charging port, multiple organizer pockets, and a durable water-resistant design, perfect for travel, college, school, and daily use.",
+        images:["https://m.media-amazon.com/images/I/71P1MBczpuL._SX679_.jpg","https://m.media-amazon.com/images/I/81il6P-habL._SX679_.jpg","https://m.media-amazon.com/images/I/9168F0h9J1L._SX679_.jpg","https://m.media-amazon.com/images/I/91BkrBsMRCL._SX679_.jpg"],
+        features: [
+            "Special Features - Convertible, Expandable, Laptop Compartment, Water Resistant, Waterproof",
+            "Recommended Use - Travel",
+            "Strap Type - Shoulder Strap",
+            "Compatible Device Size - Up to 17 Inches",
+            "Pocket Description - Utility Pocket",
+            "Closure Type - Zipper",
+            "Water Resistance - Water Resistant",
+            "Embellishment Feature - Cord",
+            "Number of Pockets - 3",
+            "Number of Compartments - 3",
+            "Fit to Size Sentiment - Neutral to Slightly Negative",
+            "Fit Type - Standard"
+        ]
+    })'>
+
+    <div class="wishlist">
+        <i class="fa-regular fa-heart"
+           onclick="event.stopPropagation(); toggleHeart(this)"></i>
+    </div>
+
+    <div class="product-image">
+        <img src="https://m.media-amazon.com/images/I/71P1MBczpuL._SX679_.jpg" alt="">
+    </div>
+
+    <h3>HOEXL 42L Expandable Laptop Backpack- Premium Laptop Backpacks for Men, Women for Travel, School, College - Tech Bag with USB,17 inch Laptop Bags, Multipurpose Smart Bag</h3>
+
+    <p class="product-desc">
+        High-quality backpack for everyday use and travel.
+    </p>
+
+    <div class="product-footer">
+        <div class="price-rating-row">
+            <div class="price-section">
+                <span class="new-price">₹2500</span>
+            </div>
+
+            <div class="rating-row">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star-half-stroke"></i>
+                <i class="fa-regular fa-star"></i>
+            </div>
+        </div>
+
+        <button class="cart-btn"
+                onclick="event.stopPropagation()">
+            Add to cart
+        </button>
+    </div>
+</div>
+
+<!-- Product 4 -->
+    <div class="product-card"
+    onclick='openProduct({
+        id:4,
+        name:"Campus Men Og-27 Sneakers",
+        price:500,
+        oldPrice:1000,
+        rating:4,
+        description:"Elevate your everyday style with the Campus Men OG-27 Sneakers. Featuring a durable PU upper, comfortable Bubble Yoga Max cushioning, and an anti-slip outsole, these sneakers provide all-day comfort and reliable grip. The modern color-block design makes them perfect for casual outings, college, travel, and daily wear.",
+        images:["https://m.media-amazon.com/images/I/61u5O2GRMLL._SY625_.jpg","https://m.media-amazon.com/images/I/61bHFYxTJPL._SY625_.jpg","https://m.media-amazon.com/images/I/71qwc0ryKzL._SY625_.jpg","https://m.media-amazon.com/images/I/71spAvMWzCL._SY625_.jpg"],
+        features: [
+        "Material Type - Polyurethane",
+        "Closure Type - Lace-Up",
+        "Heel Type - Flat",
+        "Water Resistance Level - Not Water Resistant",
+        "Sole Material - Ethylene Vinyl Acetate (EVA)",
+        "Style - Sneaker",
+        "Country of Origin - India"
+    ]
+    })'>
+    <div class="wishlist">
+        <i class="fa-regular fa-heart"
+           onclick="event.stopPropagation(); toggleHeart(this)"></i>
+    </div>
+
+    <div class="product-image">
+        <img src="https://m.media-amazon.com/images/I/61u5O2GRMLL._SY625_.jpg" alt="">
+    </div>
+
+    <h3>Campus Men Og-27 Sneakers</h3>
+
+    <p class="product-desc">
+         Stylish men's sneakers with PU upper, Bubble Yoga Max cushioning,
+    anti-slip sole, and a trendy design for everyday comfort and casual wear.
+    </p>
+
+    <div class="product-footer">
+        <div class="price-rating-row">
+            <div class="price-section">
+                <span class="new-price">₹1000</span>
+            </div>
+
+            <div class="rating-row">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star-half-stroke"></i>
+                <i class="fa-regular fa-star"></i>
+            </div>
+        </div>
+
+        <button class="cart-btn"
+                onclick="event.stopPropagation()">
+            Add to cart
+        </button>
+    </div>
+</div>
+
+<!-- Product 5 -->
+<div class="product-card"
+onclick='openProduct({
+    id:5,
+    name:"Pureheart Premium Raw Sunflower Seeds for Eating 1000 gm - Protein, Fibre and Antioxidants Rich Superfood for Heart Health, Immune Support, Healthy Diet Snack",
+    price:667,
+    oldPrice:692,
+    rating:4,
+    description:"Fresh and nutritious sunflower seeds for a healthy snack.",
+    images:["https://m.media-amazon.com/images/I/71CNfQOAUqL._SX679_.jpg","https://m.media-amazon.com/images/I/81GuKivEK4L._SX679_.jpg","https://m.media-amazon.com/images/I/81ovc4a9HdL._SL1500_.jpg","https://m.media-amazon.com/images/I/81ZTplKhiSL._SL1500_.jpg"],
+    features:[
+        "Rich in Protein",
+        "High in Fiber",
+        "Healthy Snack",
+        "Natural Ingredients",
+        "Freshly Packed"
+    ]
+})'>
+
+    <div class="wishlist">
+        <i class="fa-regular fa-heart"
+           onclick="event.stopPropagation(); toggleHeart(this)"></i>
+    </div>
+
+    <div class="product-image">
+        <img src="https://m.media-amazon.com/images/I/71CNfQOAUqL._SX679_.jpg" alt="">
+    </div>
+
+    <h3>Pureheart Premium Raw Sunflower Seeds for Eating 1000 gm - Protein, Fibre and Antioxidants Rich Superfood for Heart Health, Immune Support, Healthy Diet Snack</h3>
+
+    <p class="product-desc">
+        Fresh and nutritious sunflower seeds for a healthy snack.
+    </p>
+
+    <div class="product-footer">
+        <div class="price-rating-row">
+            <div class="price-section">
+                <span class="new-price"> ₹66.70 per g
+</span>
+            </div>
+
+            <div class="rating-row">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-regular fa-star"></i>
+            </div>
+        </div>
+
+        <button class="cart-btn"
+                onclick="event.stopPropagation()">
+            Add to cart
+        </button>
+    </div>
+</div>
+
+    <!-- Product 6 -->
+<div class="product-card"
+onclick="openProduct({
+    id:6,
+    name:'UV Protected Magneto Vision Flex Sunglasses for Men & Women | Round Sunglasses | Gold Metal Frame with Grey Lens | Stylish Fashion Eyewear',
+    price:2199,
+    oldPrice:4999,
+    rating:5,
+    description:'New Polarized Sunglasses for Mens Driving Fashion Trend UV Resistant Sunglasses',
+    images:['https://m.media-amazon.com/images/I/41eivYiob8L._SX679_.jpg','https://m.media-amazon.com/images/I/61aMC35iB0L._SX679_.jpg','https://m.media-amazon.com/images/I/61vE2NKWvvL._SX679_.jpg','https://m.media-amazon.com/images/I/617Gh1VDrNL._SX679_.jpg'],
+    features:[
+        'UV Protection',
+        'Polarized Lens',
+        'Lightweight Frame',
+        'Stylish Design',
+        'Scratch Resistant'
+    ]
+})">
+
+    <div class="wishlist">
+        <i class="fa-regular fa-heart"
+           onclick="event.stopPropagation(); toggleHeart(this)"></i>
+    </div>
+
+    <div class="product-image">
+        <img src="https://m.media-amazon.com/images/I/41eivYiob8L._SX679_.jpg" alt="">
+    </div>
+
+    <h3>UV Protected Magneto Vision Flex Sunglasses for Men & Women | Round Sunglasses | Gold Metal Frame with Grey Lens | Stylish Fashion Eyewear</h3>
+
+    <p class="product-desc">
+        New Polarized Sunglasses for Men's Driving Fashion Trend UV Resistant Sunglasses
+    </p>
+
+    <div class="product-footer">
+        <div class="price-rating-row">
+            <div class="price-section">
+                <span class="new-price">₹2,199 </span>
+            </div>
+
+            <div class="rating-row">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                 <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                
+            </div>
+        </div>
+
+        <button class="cart-btn"
+                onclick="event.stopPropagation()">
+            Add to cart
+        </button>
+    </div>
+</div>
+
+<!-- Product 7 -->
+<div class="product-card"
+onclick="openProduct({
+    id:7,
+    name:'Myx Womens Embroidered Kurta Pant Set with Organza Dupatta | Salwar Suit (Available in Plus Sizes)',
+    price:1099,
+    oldPrice:2799,
+    rating:4,
+    description:'Elegant and comfortable kurta set perfect for festive occasions, casual outings, and everyday wear.',
+    images:['https://m.media-amazon.com/images/I/61+A7J0Ag6L._SY879_.jpg','https://m.media-amazon.com/images/I/81HUbAkTsjL._SX569_.jpg','https://m.media-amazon.com/images/I/81sQRJz74FL._SX569_.jpg','https://m.media-amazon.com/images/I/81cls2rVk2L._SX569_.jpg'],
+    
+    features:[
+ 
+    'Sleeve Type - 3/4 Sleeve',
+    'Length - Calf Length',
+    'Neck Style - Round Neck',
+    'Pattern - Solid',
+    'Material Type - Polyester Blend'
+    ]
+  
+})">
+
+    <div class="wishlist">
+        <i class="fa-regular fa-heart"
+           onclick="event.stopPropagation(); toggleHeart(this)"></i>
+    </div>
+
+    <div class="product-image">
+        <img src="https://m.media-amazon.com/images/I/61+A7J0Ag6L._SY879_.jpg" alt="">
+    </div>
+
+    <h3>Myx Women's Embroidered Kurta Pant Set with Organza Dupatta | Salwar Suit (Available in Plus Sizes)</h3>
+
+    <p class="product-desc">
+        Best choice for everyday style and comfort.
+    </p>
+
+    <div class="product-footer">
+        <div class="price-rating-row">
+            <div class="price-section">
+                <span class="new-price">₹1,099 </span>
+                <span class="old-price">₹2,799</span>
+            </div>
+
+            <div class="rating-row">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star-half-stroke"></i>
+                <i class="fa-regular fa-star"></i>
+            </div>
+        </div>
+
+        <button class="cart-btn"
+                onclick="event.stopPropagation()">
+            Add to cart
+        </button>
+    </div>
+</div>
+
+<!-- Product 8 -->
+<div class="product-card"
+onclick="openProduct({
+    id:8,
+    name:'AERYS Digital Alarm Clock with Automatic Sensor, Date and Temperature Display, Compact Desk Table Clock for Students, Home, Office, Bedroom, Living Room,Home Decor, Corporate Use (Black Digital)',
+    price:200,
+    oldPrice:250,
+    rating:4,
+    description:'Elegant modern wall clock designed to enhance your home and office decor with accurate timekeeping and a stylish appearance.',
+    images:['https://m.media-amazon.com/images/I/51MctYF8BiL._SL1100_.jpg','https://m.media-amazon.com/images/I/719ES0UaalL._SL1500_.jpg','https://m.media-amazon.com/images/I/41RPgM4w15L.jpg','https://m.media-amazon.com/images/I/41RPgM4w15L.jpg'],
+    features:[
+        'Modern Design',
+        'Silent Movement',
+        'Easy Wall Mount',
+        'Durable Build',
+        'Accurate Timekeeping'
+    ]
+})">
+
+    <div class="wishlist">
+        <i class="fa-regular fa-heart"
+           onclick="event.stopPropagation(); toggleHeart(this)"></i>
+    </div>
+
+    <div class="product-image">
+        <img src="https://m.media-amazon.com/images/I/51MctYF8BiL._SL1100_.jpg" alt="">
+    </div>
+
+    <h3>AERYS Digital Alarm Clock with Automatic Sensor, Date and Temperature Display, Compact Desk Table Clock for Students, Home, Office, Bedroom, Living Room,Home Decor, Corporate Use (Black Digital)</h3>
+
+    <p class="product-desc">
+        Best choice for everyday style and comfort.
+    </p>
+
+    <div class="product-footer">
+        <div class="price-rating-row">
+            <div class="price-section">
+                <span class="new-price">₹200</span>
+            </div>
+
+            <div class="rating-row">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star-half-stroke"></i>
+                <i class="fa-regular fa-star"></i>
+            </div>
+        </div>
+
+        <button class="cart-btn"
+                onclick="event.stopPropagation()">
+            Add to cart
+        </button>
+    </div>
+</div>
+
+<!-- Product 9 -->
+<div class="product-card"
+onclick="openProduct({
+    id:9,
+    name:'Shining Diva Fashion 5 Pcs Combo Latest Stylish Infinity Butterfly Pearl Necklace Jewellery Set for Women Pendant Necklace Gifts for Girls (15911np)',
+    price:200,
+    oldPrice:250,
+    rating:2,
+    description:'These latest stylish western chain necklaces are popular with girls and women, you can give the necklace as a gift for your wife, girlfriend, mother on special occasions, they will also love these chain pendant necklaces.',
+    images:['https://m.media-amazon.com/images/I/71R2QnSdv+L._SY625_.jpg','https://m.media-amazon.com/images/I/71IH+4oI0zL._SY625_.jpg','https://m.media-amazon.com/images/I/71v0RIMDsjL._SY625_.jpg','https://m.media-amazon.com/images/I/61PBIdFciTL._SY625_.jpg'],
+   highlights: [
+    'Clasp Type - Lobster',
+    'Material Type - Metal',
+    'Metal Type - No Metal Type',
+    'Chain Type - Link',
+    'Gem Type - No Gemstone',
+    'Item Type - Necklace',
+    'Country of Origin - India'
+]
+})">
+
+    <div class="wishlist">
+        <i class="fa-regular fa-heart"
+           onclick="event.stopPropagation(); toggleHeart(this)"></i>
+    </div>
+
+    <div class="product-image">
+        <img src="https://m.media-amazon.com/images/I/71R2QnSdv+L._SY625_.jpg" alt="">
+    </div>
+
+    <h3>Shining Diva Fashion 5 Pcs Combo Latest Stylish Infinity Butterfly Pearl Necklace Jewellery Set for Women Pendant Necklace Gifts for Girls (15911np)</h3>
+
+    <p class="product-desc">
+       These latest stylish western chain necklaces are popular with girls and women, you can give the necklace as a gift for your wife, girlfriend, mother on special occasions, they will also love these chain pendant necklaces.
+    </p>
+
+    <div class="product-footer">
+        <div class="price-rating-row">
+            <div class="price-section">
+                <span class="new-price">₹150</span>
+            </div>
+
+            <div class="rating-row">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-regular fa-star"></i>
+                <i class="fa-regular fa-star"></i>
+                <i class="fa-regular fa-star"></i>
+            </div>
+        </div>
+
+        <button class="cart-btn"
+                onclick="event.stopPropagation()">
+            Add to cart
+        </button>
+    </div>
+</div>
+
+<!-- Product 10 -->
+<div class="product-card"
+onclick="openProduct({
+    id:10,
+    name:'UNIGEN Type G Travel Adapter | UK Plug for India to UK, UAE, Singapore & More | Universal Socket, 13A 250V 2500W| International Travel Plug Adapter | CE & RoHS Certified',
+    price:50,
+    oldPrice:100,
+    rating:2,
+    description:'Compact and reliable USB wall charger designed for fast and safe charging of smartphones, tablets, and other USB-powered devices.',
+    images:['https://m.media-amazon.com/images/I/51gqs0IkxCL._SX522_.jpg','https://m.media-amazon.com/images/I/71yAKNfZIbL._SX522_.jpg','https://m.media-amazon.com/images/I/61CD+iSvqlL._SX522_.jpg','https://m.media-amazon.com/images/I/611qtRkCJ8L._SX522_.jpg'],
+    features:[
+        'Fast Charging',
+        'Compact Design',
+        'Universal Compatibility',
+        'Overcharge Protection',
+        'Durable Build Quality'
+    ]
+})">
+
+    <div class="wishlist">
+        <i class="fa-regular fa-heart"
+           onclick="event.stopPropagation(); toggleHeart(this)"></i>
+    </div>
+
+    <div class="product-image">
+        <img src="https://m.media-amazon.com/images/I/51gqs0IkxCL._SX522_.jpg" alt="">
+    </div>
+
+    <h3>UNIGEN Type G Travel Adapter | UK Plug for India to UK, UAE, Singapore & More | Universal Socket, 13A 250V 2500W| International Travel Plug Adapter | CE & RoHS Certified</h3>
+
+    <p class="product-desc">
+       Built-in Safety Shutter Protection: Designed with integrated safety shutters to prevent accidental contact, ensuring safe usage at home, hotels, or while traveling.
+    </p>
+
+    <div class="product-footer">
+        <div class="price-rating-row">
+            <div class="price-section">
+                <span class="new-price">₹100</span>
+            </div>
+
+            <div class="rating-row">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-regular fa-star"></i>
+                <i class="fa-regular fa-star"></i>
+                <i class="fa-regular fa-star"></i>
+            </div>
+        </div>
+
+        <button class="cart-btn"
+                onclick="event.stopPropagation()">
+            Add to cart
+        </button>
+    </div>
+</div>
+
+<!-- Product 11 -->
+<div class="product-card"
+onclick="openProduct({
+    id:11,
+    name:'LAMIOR Blurry Fudgy Matte Lip Tint - Long Lasting, Transfer Proof & Hydrating Lip Tint, Enriched with Jojoba Oil, Almond, Mango,Cocoa & Coffee Extracts with Cushion Applicator, (Cappucino, 4 ML)',
+    price:470 ,
+    oldPrice:675,
+    rating:4,
+    description:'Long Lasting, Transfer Proof and Hydrating Lip Tint enriched with Jojoba Oil, Almond, Mango, Cocoa and Coffee Extracts. Provides a smooth matte finish while keeping lips soft and moisturized.',
+    images:['https://m.media-amazon.com/images/I/51M4sijT7WL._SX522_.jpg','https://m.media-amazon.com/images/I/81H5CeCOvXL._SX522_.jpg','https://m.media-amazon.com/images/I/81EfBHaSzmL._SX522_.jpg','https://m.media-amazon.com/images/I/71AnQgCA-9L._SL1500_.jpg'],
+    features:[
+        'Long Lasting Formula',
+        'Transfer Proof Finish',
+        'Hydrating Lip Care',
+        'Cushion Applicator',
+        'Enriched with Natural Extracts'
+    ]
+})">
+
+
+    <div class="wishlist">
+        <i class="fa-regular fa-heart"
+           onclick="event.stopPropagation(); toggleHeart(this)"></i>
+    </div>
+
+    <div class="product-image">
+        <img src="https://m.media-amazon.com/images/I/51M4sijT7WL._SX522_.jpg" alt="">
+    </div>
+
+    <h3>LAMIOR Blurry Fudgy Matte Lip Tint</h3>
+
+    <p class="product-desc">
+        Firms & Smoothes Lips, Hydrates & Restores Elasticity, Mattifying, Reduces Pigmentation
+    </p>
+
+    <div class="product-footer">
+        <div class="price-rating-row">
+            <div class="price-section">
+                <span class="new-price">₹470 </span>
+            </div>
+
+            <div class="rating-row">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-regular fa-star"></i>
+                <i class="fa-regular fa-star"></i>
+                <i class="fa-regular fa-star"></i>
+            </div>
+        </div>
+
+        <button class="cart-btn"
+                onclick="event.stopPropagation()">
+            Add to cart
+        </button>
+    </div>
+</div>
+
+   <!-- Product 12 -->
+<div class="product-card"
+onclick="openProduct({
+    id:12,
+    name:'Oppo Reno15Pro mini 5G (Cocoa Brown, 12GB RAM, 256GB Storage) with No Cost EMI/Additional Exchange Offers',
+    price:59999,
+    oldPrice:69999,
+    rating:5,
+    description:'Experience ultra-fast 5G connectivity, stunning photography, and smooth performance with the Oppo Reno15Pro Mini 5G. Designed for everyday productivity and entertainment.',
+    images:['https://m.media-amazon.com/images/I/41CKHtVw9xL._SY300_SX300_QL70_FMwebp_.jpg','https://m.media-amazon.com/images/I/81dSS6ZNFgL._SX679_.jpg','https://m.media-amazon.com/images/I/613bh6UKSPL._SL1500_.jpg','https://m.media-amazon.com/images/I/61ZDNsO01YL._SL1500_.jpg'],
+    highlights: [
+    'Brand - OPPO',
+    'Operating System - Android 15',
+    'RAM - 12 GB',
+    'Storage Capacity - 256 GB',
+    'Screen Size - 6.32 Inches'
+]
+})">
+
+
+    <div class="wishlist">
+        <i class="fa-regular fa-heart"
+           onclick="event.stopPropagation(); toggleHeart(this)"></i>
+    </div>
+
+    <div class="product-image">
+        <img src="https://m.media-amazon.com/images/I/41CKHtVw9xL._SY300_SX300_QL70_FMwebp_.jpg" alt="">
+    </div>
+
+    <h3>Oppo Reno15Pro mini 5G </h3>
+
+    <p class="product-desc">
+         Compact and powerful 5G smartphone featuring a 120Hz OLED display, 200MP AI camera, Dimensity 8450 processor, fast charging, and a premium design for an exceptional everyday experience.
+    </p>
+
+    <div class="product-footer">
+        <div class="price-rating-row">
+
+            <div class="price-section">
+                <span class="new-price"> ₹59,999 </span>
+            </div>
+
+            <div class="rating-row">
+                 <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                 <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+            </div>
+
+        </div>
+
+        <button class="cart-btn"
+                onclick="event.stopPropagation()">
+            Add to cart
+        </button>
+    </div>
+</div>
+
+<!-- Product 13 -->
+<div class="product-card"
+onclick="openProduct({
+    id:13,
+    name:'INALSA Non-Toxic Ceramic Coated Air Fryer',
+    price:5000,
+    oldPrice:6999,
+    rating:4,
+    description:'Healthy cooking air fryer with non-toxic ceramic coating technology. Enjoy crispy and delicious food with little to no oil while preserving flavor and nutrients.',
+    images:['https://m.media-amazon.com/images/I/51jXuUfSmqL._SX679_.jpg','https://m.media-amazon.com/images/I/61AIkOdsDcL.SS125_PKplay-button-mb-image-grid-small_.jpg','https://m.media-amazon.com/images/I/717-prWiOjL._SX679_.jpg','https://m.media-amazon.com/images/I/71O-MW8U9CL._SX679_.jpg'],
+    features:[
+        'Non-Toxic Ceramic Coating',
+        'Oil-Free Cooking',
+        'Large Capacity Basket',
+        'Easy Touch Controls',
+        'Energy Efficient Design'
+    ]
+})">
+
+
+    <div class="wishlist">
+        <i class="fa-regular fa-heart"
+           onclick="event.stopPropagation(); toggleHeart(this)"></i>
+    </div>
+
+    <div class="product-image">
+        <img src="https://m.media-amazon.com/images/I/51jXuUfSmqL._SX679_.jpg" alt="Product">
+    </div>
+
+    <h3>INALSA Non -Toxic Ceramic Coated Air fryer </h3>
+
+    <p class="product-desc">
+        Best choice for everyday style and comfort.
+    </p>
+
+    <div class="product-footer">
+        <div class="price-rating-row">
+
+            <div class="price-section">
+                <span class="new-price">₹5000</span>
+            </div>
+
+            <div class="rating-row">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-regular fa-star"></i>
+                <i class="fa-regular fa-star"></i>
+                <i class="fa-regular fa-star"></i>
+            </div>
+
+        </div>
+
+        <button class="cart-btn"
+                onclick="event.stopPropagation()">
+            Add to cart
+        </button>
+    </div>
+</div>
+
+<!--product14-->
+<div class="product-card"
+onclick="openProduct({
+    id:14,
+    name:'One Wish Willow Action Figure Collectible Toy– Authentic Movie Merchandise for Fans and Collectors',
+    price:299,
+    oldPrice:1299,
+    rating:3,
+    description:'Authentic action figure collectible inspired by the movie Obsession. Perfect for fans, collectors, and display enthusiasts with detailed craftsmanship and premium finish.',
+    images:['https://m.media-amazon.com/images/I/51X+CgjyhuL._SX522_.jpg','https://m.media-amazon.com/images/I/41Po5U8LccL._SL1000_.jpg','https://m.media-amazon.com/images/I/51klGHzkfPL._SL1000_.jpg','https://m.media-amazon.com/images/I/412exO1ziaL._SL1000_.jpg'],
+    features:[
+        'Official Movie Merchandise',
+        'Highly Detailed Design',
+        'Premium Collectible Quality',
+        'Ideal for Display',
+        'Perfect Gift for Fans'
+    ]
+})">
+
+
+    <div class="wishlist">
+        <i class="fa-regular fa-heart"
+           onclick="event.stopPropagation(); toggleHeart(this)"></i>
+    </div>
+
+    <div class="product-image">
+        <img src="https://m.media-amazon.com/images/I/51X+CgjyhuL._SX522_.jpg" alt="Product">
+    </div>
+
+    <h3>One Wish Willow Action Figure Collectible Toy from the Movie Obsession </h3>
+
+    <p class="product-desc">
+       Looking for the perfect gift for the movie buff in your life? The One Wish Willow figure makes an unforgettable present for birthdays, holidays, or movie-anniversary watch parties.
+    </p>
+
+    <div class="product-footer">
+        <div class="price-rating-row">
+
+            <div class="price-section">
+                <span class="new-price">₹299</span>
+            </div>
+
+            <div class="rating-row">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                 <i class="fa-regular fa-star"></i>
+                <i class="fa-regular fa-star"></i>
+                <i class="fa-regular fa-star"></i>
+            </div>
+
+        </div>
+
+        <button class="cart-btn"
+                onclick="event.stopPropagation()">
+            Add to cart
+        </button>
+    </div>
+</div>
+
+ <!--product 15--->
+<div class="product-card"
+onclick="openProduct({
+    id:15,
+    name:'WARMEO BENTO Microwave-Safe Stainless Steel Lunchbox with 3 compartments,bpa Free,Perfect for Office, School, Travelling, 750ml-brown',
+    price:549,
+    oldPrice:600,
+    rating:4,
+    description:'Microwave-safe stainless steel lunchbox with 3 compartments and BPA-free construction. Perfect for office, school, travel, and daily meal storage. Designed to keep food organized and fresh.',
+    images:['https://m.media-amazon.com/images/I/71zstQYOGAL._SL1500_.jpg','https://m.media-amazon.com/images/I/71dFTIIi0FL._SX679_.jpg','https://m.media-amazon.com/images/I/81vZwfwYwWL._SX679_.jpg','https://m.media-amazon.com/images/I/7176xq7D4fL._SL1500_.jpg'],
+    features:[
+        'Microwave Safe',
+        '3 Separate Compartments',
+        'BPA-Free Material',
+        '750ml Capacity',
+        'Ideal for Office, School & Travel'
+    ]
+})">
+
+
+    <div class="wishlist">
+        <i class="fa-regular fa-heart"
+           onclick="event.stopPropagation(); toggleHeart(this)"></i>
+    </div>
+
+    <div class="product-image">
+        <img src="https://m.media-amazon.com/images/I/71zstQYOGAL._SL1500_.jpg" alt="Product">
+    </div>
+
+    <h3>WARMEO BENTO Microwave-Safe Stainless Steel Lunchbox </h3>
+
+    <p class="product-desc">
+        Designed for hassle-free cleaning and everyday convenience.
+    </p>
+
+    <div class="product-footer">
+        <div class="price-rating-row">
+
+            <div class="price-section">
+                <span class="new-price"> ₹549 </span>
+            </div>
+
+            <div class="rating-row">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-regular fa-star"></i>
+            </div>
+
+        </div>
+
+        <button class="cart-btn"
+                onclick="event.stopPropagation()">
+            Add to cart
+        </button>
+    </div>
+</div>
+
+
+ <!--product 16--->
+<div class="product-card"
+onclick="openProduct({
+    id:16,
+    name:'Ac Car Wall Sticker for Living Room, Bedroom, Kids Room, Big Size Ac Sticker, 3D Sticker, PVC Vinyl Size All',
+    price:100,
+    oldPrice:299,
+    rating:4,
+    description:'Premium 3D PVC vinyl wall sticker designed for air conditioners. Perfect for decorating living rooms, bedrooms, kids rooms, offices, and other indoor spaces. Easy to apply, waterproof, and suitable for all AC sizes.',
+    images:['https://m.media-amazon.com/images/I/71YIE56JdAL._SL1500_.jpg','https://m.media-amazon.com/images/I/51BHLpjlKHL._SX679_.jpg','https://m.media-amazon.com/images/I/719RYCrLqHL._SX679_.jpg','https://m.media-amazon.com/images/I/61d28SFWeFL._SX679_.jpg','https://m.media-amazon.com/images/I/71MOeMxv3+L._SX679_.jpg'],
+    features:[
+        '3D Visual Effect',
+        'Premium PVC Vinyl',
+        'Waterproof Material',
+        'Easy to Apply & Remove',
+        'Suitable for All AC Sizes'
+    ]
+})">
+
+    <div class="wishlist">
+        <i class="fa-regular fa-heart"
+           onclick="event.stopPropagation(); toggleHeart(this)"></i>
+    </div>
+
+    <div class="product-image">
+        <img src="https://m.media-amazon.com/images/I/71YIE56JdAL._SL1500_.jpg" alt="Product">
+    </div>
+
+    <h3> Ac Suitable  AC Car Wall Sticker 3D PVC Vinyl</h3>
+
+    <p class="product-desc">
+         A thoughtful present for car lovers, collectors, mechanics, or anyone who appreciates automotive history; perfect for birthdays, or special occasions.
+    </p>
+
+    <div class="product-footer">
+        <div class="price-rating-row">
+
+            <div class="price-section">
+                <span class="new-price"> ₹100 </span>
+            </div>
+
+            <div class="rating-row">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-regular fa-star"></i>
+            </div>
+
+        </div>
+
+        <button class="cart-btn"
+                onclick="event.stopPropagation()">
+            Add to Buy
+        </button>
+    </div>
+</div>
+
+
+
+
+    
+
+</div>
+
+  <footer class="page-footer" >
+    <p>ShopEase © Your modern shopping destination with fast delivery and trusted service.</p>
+    <p>© All Rights Reserved.</p>
+  </footer>
+ 
+
+<script>
+
+const user = localStorage.getItem("currentUser");
+
+if(!user){
+
+window.location.href="user.html";
+
+}
+
+function openProduct(product){
+
+    localStorage.setItem(
+        "selectedProduct",
+        JSON.stringify(product)
+    );
+
+    window.location.href = "product-details.html";
+}
+function toggleHeart(icon){
+
+    icon.classList.toggle("fa-regular");
+    icon.classList.toggle("fa-solid");
+    icon.classList.toggle("liked");
+
+}
+
+
+function updateCartCount(){
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    let total = 0;
+
+    cart.forEach(item=>{
+        total += item.quantity;
+    });
+
+    const badge = document.getElementById("cart-count");
+
+    if(badge){
+        badge.textContent = total;
+    }
+}
+
+updateCartCount();
+
+
+
+    <!---search product-->
+
+    const searchInput = document.getElementById("searchInput");
+
+if(searchInput){
+
+    searchInput.addEventListener("keyup", function(){
+
+        const value = this.value.toLowerCase();
+
+        const products =
+            document.querySelectorAll(".product-card,.category-card");
+
+        products.forEach(item=>{
+
+            const text = item.textContent.toLowerCase();
+
+            if(text.includes(value)){
+                item.style.display = "";
+            }else{
+                item.style.display = "none";
+            }
+
+        });
+
+    });
+
+}
+
+</script>
+</body>
+</html>
+
+
+
+

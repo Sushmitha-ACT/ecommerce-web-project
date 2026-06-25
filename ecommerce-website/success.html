@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Order Success</title>
+
+
+<style>
+
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+    font-family:Arial, Helvetica, sans-serif;
+
+}
+
+
+
+body{
+
+
+    background:#f5f5f5;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:30px;
+
+
+}
+
+
+
+
+
+.success-card{
+
+
+    width:500px;
+
+    background:white;
+
+    padding:40px;
+
+
+    border-radius:22px;
+
+
+    text-align:center;
+
+
+    box-shadow:
+
+    0 8px 30px rgba(0,0,0,0.1);
+
+
+}
+
+
+
+
+
+.success-icon{
+
+
+    width:90px;
+
+    height:90px;
+
+
+    margin:auto;
+
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+
+    border-radius:50%;
+
+
+    background:#eaffea;
+
+
+    color:#16a34a;
+
+
+    font-size:50px;
+
+
+    font-weight:bold;
+
+
+}
+
+
+
+
+
+h1{
+
+
+    margin-top:25px;
+
+
+    font-size:30px;
+
+
+    color:#111;
+
+
+}
+
+
+
+
+.subtitle{
+
+
+    color:#777;
+
+
+    margin-top:10px;
+
+
+    font-size:16px;
+
+
+}
+
+
+
+
+
+
+
+
+.info-box{
+
+
+    margin-top:30px;
+
+
+    background:#fafafa;
+
+
+    border-radius:15px;
+
+
+    padding:20px;
+
+
+    text-align:left;
+
+
+    border:1px solid #eee;
+
+
+}
+
+
+
+
+
+.info-row{
+
+
+    display:flex;
+
+
+    justify-content:space-between;
+
+
+    padding:15px 0;
+
+
+    border-bottom:1px solid #eee;
+
+
+    font-size:16px;
+
+
+}
+
+
+
+
+
+.info-row:last-child{
+
+
+    border-bottom:none;
+
+
+}
+
+
+
+
+
+.label{
+
+
+    color:#666;
+
+
+}
+
+
+
+
+
+.value{
+
+
+    font-weight:bold;
+
+
+    color:#111;
+
+
+}
+
+
+
+
+
+
+
+
+.order-status{
+
+
+    margin-top:25px;
+
+
+    padding:15px;
+
+
+    background:#fff7e6;
+
+
+    border-radius:12px;
+
+
+    color:#b45309;
+
+
+    font-weight:bold;
+
+
+}
+
+
+
+
+
+
+
+
+.btn{
+
+
+    width:100%;
+
+
+    margin-top:30px;
+
+
+    padding:15px;
+
+
+    border:none;
+
+
+    border-radius:30px;
+
+
+    background:#ff1f1f;
+
+
+    color:white;
+
+
+    font-size:17px;
+
+
+    font-weight:bold;
+
+
+    cursor:pointer;
+
+
+}
+
+
+
+
+.btn:hover{
+
+
+    background:#d90000;
+
+
+}
+
+
+
+
+
+
+</style>
+
+
+</head>
+
+
+
+
+
+
+<body>
+
+
+
+
+<div class="success-card">
+
+
+
+
+
+<div class="success-icon">
+
+✓
+
+</div>
+
+
+
+
+<h1>
+
+Order Placed Successfully!
+
+</h1>
+
+
+
+
+<p class="subtitle">
+
+Thank you for shopping with ShopEase
+
+</p>
+
+
+
+
+
+
+
+
+<div class="info-box">
+
+
+
+<div class="info-row">
+
+
+<span class="label">
+
+Order ID
+
+</span>
+
+
+<span class="value" id="orderId">
+
+</span>
+
+
+</div>
+
+
+
+
+
+<div class="info-row">
+
+
+<span class="label">
+
+Total Paid
+
+</span>
+
+
+<span class="value">
+
+₹<span id="total"></span>
+
+</span>
+
+
+</div>
+
+
+
+
+
+
+<div class="info-row">
+
+
+<span class="label">
+
+Payment
+
+</span>
+
+
+<span class="value" id="payment">
+
+</span>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="order-status">
+
+
+🚚 Your order will be delivered soon
+
+
+</div>
+
+
+
+
+
+
+
+<button class="btn" onclick="goHome()">
+
+
+Continue Shopping
+
+
+</button>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<script>
+
+
+(function(){
+
+
+
+const orderId =
+
+"ORD" + Math.floor(Math.random()*100000000);
+
+
+
+
+const total =
+
+localStorage.getItem("checkoutTotal") || 0;
+
+
+
+const payment =
+
+localStorage.getItem("paymentMethod") || "N/A";
+
+
+
+
+
+
+document.getElementById("orderId").innerText = orderId;
+
+
+
+document.getElementById("total").innerText = total;
+
+
+
+document.getElementById("payment").innerText = payment.toUpperCase();
+
+
+
+
+
+
+
+// clear cart after order
+
+
+localStorage.removeItem("cart");
+
+
+localStorage.removeItem("checkoutItems");
+
+
+localStorage.removeItem("checkoutTotal");
+
+
+localStorage.removeItem("paymentMethod");
+
+
+
+})();
+
+
+
+
+
+function goHome(){
+
+
+window.location.href="index.html";
+
+
+}
+
+
+
+</script>
+
+
+
+
+
+</body>
+
+
+</html>

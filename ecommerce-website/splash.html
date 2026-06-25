@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopEase</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#fff;
+}
+
+.logo{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.logo img{
+    width:220px;
+    max-width:80vw;
+    height:auto;
+    object-fit:contain;
+}
+
+/* loading dots */
+.dots{
+    margin-top:20px;
+    display:flex;
+    gap:6px;
+}
+
+.dots span{
+    width:8px;
+    height:8px;
+    background:#000;
+    border-radius:50%;
+    animation: bounce 1.2s infinite;
+}
+
+.dots span:nth-child(2){ animation-delay:0.2s; }
+.dots span:nth-child(3){ animation-delay:0.4s; }
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-8px);}
+}
+
+/* fade effect */
+.fade{
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="logo fade">
+    <img src="logo.png" alt="ShopEase Logo">
+
+    <div class="dots">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</div>
+
+<script>
+window.addEventListener("load", () => {
+
+    setTimeout(() => {
+
+        // ONLY ONE CHECK (IMPORTANT)
+        const user = localStorage.getItem("currentUser");
+
+        if (user) {
+            window.location.replace("index.html");
+        } else {
+            window.location.replace("user.html");
+        }
+
+    }, 2000);
+
+});
+</script>
+
+</body>
+</html>

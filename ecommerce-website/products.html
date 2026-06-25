@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEase | Products</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { margin: 0; background: #faf7f7; color: #111; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+    .page-banner {
+      margin: 20px auto 0;
+      width: min(1180px, calc(100% - 40px));
+      background: #fdf1f1;
+      border-radius: 24px;
+      padding: 32px 32px 30px;
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 26px;
+      align-items: center;
+    }
+    .page-banner h1 { margin: 0 0 12px; font-size: 2.4rem; line-height: 1.05; }
+    .page-banner p { margin: 0; max-width: 620px; color: #5a5a5a; font-size: 1rem; line-height: 1.8; }
+    .page-banner .hero-visual {
+      display: flex; justify-content: center; align-items: center;
+      background: #fff; border-radius: 24px;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.05); padding: 28px; min-height: 220px;
+    }
+    .page-banner .hero-visual img { width: 100%; height: auto; border-radius: 18px; object-fit: cover; }
+
+    .content-wrap { max-width: 1180px; margin: 0 auto 40px; padding: 0 20px 40px; display: grid; gap: 30px; }
+    .product-layout { display: grid; grid-template-columns: 300px 1fr; gap: 28px; align-items: start; }
+
+    .sidebar { display: flex; flex-direction: column; gap: 20px; align-self: start; height: fit-content; }
+    .filter-card {
+      background: #fff; border-radius: 22px; border: 1px solid #f1e6e6;
+      padding: 24px; box-shadow: 0 10px 36px rgba(0,0,0,0.04); height: auto; min-height: 0; flex-shrink: 0;
+    }
+    .filter-card label { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 0.95rem; color: #3d3d3d; cursor: pointer; }
+    .filter-card input[type="range"] { width: 100%; margin-top: 12px; }
+    .range-info { display: flex; justify-content: space-between; color: #777; margin-bottom: 10px; font-size: 0.95rem; }
+
+    .section-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin: 30px 0 16px; width: 100%; }
+    .section-heading .eyebrow { display: block; color: #d33838; letter-spacing: 0.2em; font-size: 0.82rem; text-transform: uppercase; margin-bottom: 8px; }
+    .section-heading h2 { margin: 0; font-size: 1.8rem; line-height: 1.1; }
+    .sort-select { width: 220px; border-radius: 14px; border: 1px solid #eee; padding: 12px 14px; font-size: 0.95rem; color: #333; outline: none; }
+
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; align-content: start; }
+
+    .product-card {
+      background: #fff; border-radius: 24px; border: 1px solid #f1e6e6;
+      padding: 22px; position: relative; display: flex; flex-direction: column;
+      gap: 16px; min-height: 500px; box-shadow: 0 18px 36px rgba(0,0,0,0.05);
+      overflow: hidden; transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 30px 60px rgba(0,0,0,0.12); }
+    .product-card img { width: 100%; height: 220px; object-fit: cover; border-radius: 20px; background: #fbf2f0; }
+    .product-card h3 { margin: 0; font-size: 1.1rem; line-height: 1.3; }
+    .product-desc { margin: 0; font-size: 0.95rem; line-height: 1.7; color: #5e5e5e; }
+
+    .wishlist-btn {
+      position: absolute; top: 18px; right: 18px; width: 40px; height: 40px;
+      border-radius: 14px; border: 1px solid rgba(0,0,0,0.07); background: #fff;
+      display: grid; place-items: center; cursor: pointer; z-index: 2;
+    }
+    .wishlist-btn i { color: #333; font-size: 1.05rem; }
+    .wishlist-btn i.active { color: #e22d2d; }
+
+    .category-chip {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 120px; padding: 10px 14px; border-radius: 999px;
+      border: 1px solid #f1e6e6; background: #fff; color: #363636;
+      cursor: pointer; margin: 0 8px 10px 0; font-size: 0.92rem;
+    }
+    .category-chip.active, .category-chip:hover { background: #ffe8e8; border-color: #ffb6b6; color: #c01a1a; }
+    .filters-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+
+    .product-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .rating-row { display: inline-flex; align-items: center; gap: 4px; color: #f5b30a; }
+    .price-section { display: inline-flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .price-section .current { font-weight: 700; }
+    .price-section .old { color: #9a9a9a; text-decoration: line-through; }
+
+    .add-btn {
+      width: 100%; border: none; border-radius: 16px; background: #ffcc00;
+      color: #111; padding: 14px 16px; font-weight: 700; font-size: 0.98rem;
+      cursor: pointer; margin-top: auto; z-index: 2; position: relative;
+    }
+    .add-btn:hover { background: #e6b800; }
+    .hidden { display: none !important; }
+
+    .page-footer {
+      margin: 0 auto 40px; width: min(1180px, calc(100% - 40px));
+      padding: 30px 20px 10px; color: #6b6b6b; font-size: 0.95rem;
+      display: grid; gap: 14px; justify-items: center; text-align: center;
+    }
+
+    @media (max-width: 1080px) {
+      .page-banner { grid-template-columns: 1fr; }
+      .product-layout { grid-template-columns: 1fr; }
+      .sidebar { order: 2; width: 100%; }
+    }
+    @media (max-width: 680px) {
+      .page-banner { padding: 24px 22px; }
+      .page-banner h1 { font-size: 2rem; }
+      .product-card, .filter-card { padding: 18px; }
+      .sort-select, .category-chip { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">
+      <i class="fa-solid fa-bag-shopping" style="font-size: 30px;"></i>
+      <h2>ShopEase</h2>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a class="active" href="categories.html">Categories</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact us</a>
+    </div>
+    <div class="search-box">
+        <input type="text"
+              id="searchInput"
+              placeholder="Search products...">
+        <i class="fa-solid fa-magnifying-glass"></i>
+    </div>
+    <div class="user-container" onclick="window.location.href='user.html'">
+    <i class="fa-solid fa-user"></i>
+</div>
+    <div class="cart-container" onclick="window.location.href='cart.html'">
+    <i class="fa-solid fa-cart-shopping"></i>
+    <span id="cart-count">0</span>
+</div>
+  </nav>
+
+  <section class="page-banner">
+    <div>
+      <h1>Our Products</h1>
+      <p>Browse curated items across categories with the latest deals, top picks, and modern essentials.</p>
+    </div>
+    <div class="hero-visual">
+      <img src="https://cdn.pixabay.com/photo/2023/12/01/06/16/e-commerce-8422939_1280.jpg" alt="Products hero illustration">
+    </div>
+  </section>
+
+  <main class="content-wrap">
+    <div class="product-layout">
+      <aside class="sidebar">
+        <div class="filter-card">
+          <h3>Category Filter</h3>
+          <div class="filters-row">
+            <button class="category-chip active" data-category="all">All Products</button>
+            <button class="category-chip" data-category="Electronics">Electronics</button>
+            <button class="category-chip" data-category="Fashion">Fashion</button>
+            <button class="category-chip" data-category="Home & Living">Home & Living</button>
+            <button class="category-chip" data-category="Beauty">Beauty</button>
+            <button class="category-chip" data-category="Sports">Sports</button>
+            <button class="category-chip" data-category="Books & More">Books & More</button>
+            <button class="category-chip" data-category="Accessories">Accessories</button>
+            <button class="category-chip" data-category="Footwear">Footwear</button>
+            <button class="category-chip" data-category="Mobile Phones">Mobile Phones</button>
+            <button class="category-chip" data-category="Laptops">Laptops</button>
+            <button class="category-chip" data-category="Watches">Watches</button>
+            <button class="category-chip" data-category="Bags">Bags</button>
+            <button class="category-chip" data-category="Jewellery">Jewellery</button>
+            <button class="category-chip" data-category="Gaming">Gaming</button>
+            <button class="category-chip" data-category="Furniture">Furniture</button>
+            <button class="category-chip" data-category="Kitchen">Kitchen</button>
+            <button class="category-chip" data-category="Toys">Toys</button>
+            <button class="category-chip" data-category="Groceries">Groceries</button>
+            <button class="category-chip" data-category="Health & Fitness">Health & Fitness</button>
+          </div>
+        </div>
+        <div class="filter-card">
+          <h3>Price Range</h3>
+          <div class="range-info"><span>₹10</span><span id="priceValue">₹250</span></div>
+          <input id="priceRange" type="range" min="10" max="2000" value="2000">
+        </div>
+        <div class="filter-card">
+          <h3>Brand</h3>
+          
+            <label><input class="brand-checkbox" type="checkbox" value="Adidas"> Adidas</label>
+            <label><input class="brand-checkbox" type="checkbox" value="Puma"> Puma</label>
+            <label><input class="brand-checkbox" type="checkbox" value="Campus"> Campus</label>
+            <label><input class="brand-checkbox" type="checkbox" value="Levis"> Levis</label>
+            <label><input class="brand-checkbox" type="checkbox" value="H&M"> H&M</label>
+            <label><input class="brand-checkbox" type="checkbox" value="Zara"> Zara</label>
+            <label><input class="brand-checkbox" type="checkbox" value="Myx"> Myx</label>
+
+            <label><input class="brand-checkbox" type="checkbox" value="Lakme"> Lakme</label>
+            <label><input class="brand-checkbox" type="checkbox" value="Maybelline"> Maybelline</label>
+            <label><input class="brand-checkbox" type="checkbox" value="L'Oreal"> L'Oreal</label>
+            <label><input class="brand-checkbox" type="checkbox" value="Mamaearth"> Mamaearth</label>
+            <label><input class="brand-checkbox" type="checkbox" value="LAMIOR"> LAMIOR</label>
+            <label><input class="brand-checkbox" type="checkbox" value="Nykaa"> Nykaa</label>
+
+            <label><input class="brand-checkbox" type="checkbox" value="Apple"> Apple</label>
+            <label><input class="brand-checkbox" type="checkbox" value="Samsung"> Samsung</label>
+            <label><input class="brand-checkbox" type="checkbox" value="OPPO"> OPPO</label>
+            <label><input class="brand-checkbox" type="checkbox" value="OnePlus"> OnePlus</label>
+            <label><input class="brand-checkbox" type="checkbox" value="Realme"> Realme</label>
+            <label><input class="brand-checkbox" type="checkbox" value="Sony"> Sony</label>
+
+            <label><input class="brand-checkbox" type="checkbox" value="Boat"> Boat</label>
+            <label><input class="brand-checkbox" type="checkbox" value="JBL"> JBL</label>
+            <label><input class="brand-checkbox" type="checkbox" value="Logitech"> Logitech</label>
+
+            <label><input class="brand-checkbox" type="checkbox" value="Prestige"> Prestige</label>
+            <label><input class="brand-checkbox" type="checkbox" value="Pigeon"> Pigeon</label>
+            <label><input class="brand-checkbox" type="checkbox" value="Milton"> Milton</label>
+            <label><input class="brand-checkbox" type="checkbox" value="WARMEO"> WARMEO</label>
+            <label><input class="brand-checkbox" type="checkbox" value="INALSA"> INALSA</label>
+
+            <label><input class="brand-checkbox" type="checkbox" value="Organic India"> Organic India</label>
+            <label><input class="brand-checkbox" type="checkbox" value="Nutraj"> Nutraj</label>
+            <label><input class="brand-checkbox" type="checkbox" value="Farmley"> Farmley</label>
+
+        </div>
+        <div class="filter-card">
+          <h3>Rating</h3>
+          <label><input class="rating-checkbox" type="checkbox" value="5" checked> 5 stars</label>
+          <label><input class="rating-checkbox" type="checkbox" value="4" checked> 4 stars &amp; up</label>
+          <label><input class="rating-checkbox" type="checkbox" value="3" checked> 3 stars &amp; up</label>
+          <label><input class="rating-checkbox" type="checkbox" value="2" checked> 2 stars &amp; up</label>
+        </div>
+      </aside>
+
+      <section>
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Products</span>
+            <h2>Showing the best products for you</h2>
+          </div>
+          <select class="sort-select" id="sortSelect" aria-label="Sort products">
+            <option value="default">Sort by Popularity</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+          </select>
+        </div>
+        <div class="product-grid" id="productGrid">
+
+          <!-- ══ Electronics ══ -->
+          <article class="product-card" onclick="openProduct('smart-watch')" data-category="Electronics" data-brand="Apple" data-price="299" data-rating="5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="watch.jpg" alt="Smart Watch">
+            <h3>Smart Watch</h3>
+            <p class="product-desc">Advanced fitness tracking with premium design and long battery life.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <div class="price-section"><span class="current">₹299</span><span class="old">₹349</span></div>
+            </div>
+            <button class="add-btn">Add to cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('wireless-headphones')" data-category="Electronics" data-brand="Sony" data-price="129" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/61fLNgXTxVL._SL1500_.jpg" alt="Wireless Headphones">
+            <h3>Wireless Headphones</h3>
+            <p class="product-desc">Noise cancelling audio with premium comfort and crisp detail.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">₹1200</span><span class="old">₹1500</span></div>
+            </div>
+            <button class="add-btn">Add to cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('laptop')" data-category="Electronics" data-brand="Dell" data-price="899" data-rating="4.5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/718X9G8SM0L._SL1500_.jpg" alt="Laptop">
+            <h3>Laptop</h3>
+            <p class="product-desc">Powerful performance and sleek design for work and streaming.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+              <div class="price-section"><span class="current">₹20000</span><span class="old">₹35000</span></div>
+            </div>
+            <button class="add-btn">Add to cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('smartphone')" data-category="Electronics" data-brand="Samsung" data-price="699" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="mobile.jpg" alt="Smartphone">
+            <h3>Smartphone</h3>
+            <p class="product-desc">Modern display and fast camera performance in a lightweight design.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">₹15000</span><span class="old">₹20000</span></div>
+            </div>
+            <button class="add-btn">Add to cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('bluetooth-speaker')" data-category="Electronics" data-brand="JBL" data-price="79" data-rating="4.5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41akA9Ib0kL._SY300_SX300_QL70_FMwebp_.jpg" alt="Bluetooth Speaker">
+            <h3>Bluetooth Speaker</h3>
+            <p class="product-desc">Portable sound with rich bass and smart connectivity for any room.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+              <div class="price-section"><span class="current">₹799</span><span class="old">₹999</span></div>
+            </div>
+            <button class="add-btn">Add to cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('gaming-mouse')" data-category="Electronics" data-brand="Logitech" data-price="49" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/21wCm3mOldL._SY300_SX300_QL70_FMwebp_.jpg" alt="Gaming Mouse">
+            <h3>Gaming Mouse</h3>
+            <p class="product-desc">High precision tracking with ergonomic grip for intense play.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">₹499</span><span class="old">₹699</span></div>
+            </div>
+            <button class="add-btn">Add to cart</button>
+          </article>
+
+          <!-- ══ Fashion ══ -->
+          <article class="product-card" onclick="openProduct('kurta-set')" data-category="Fashion" data-brand="Zara" data-price="150" data-rating="5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/81n7c9gvSNL._SX569_.jpg" alt="Kurta Set">
+            <h3>Kurta Set</h3>
+            <p class="product-desc">Elegant kurta set with embroidery, crafted for festive style.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <div class="price-section"><span class="current">₹1500</span><span class="old">₹2000</span></div>
+            </div>
+            <button class="add-btn">Add to cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('t-shirt')" data-category="Fashion" data-brand="H&M" data-price="24" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/61kYmRqjzaL._SY879_.jpg" alt="T-Shirt">
+            <h3>T-Shirt</h3>
+            <p class="product-desc">Soft cotton tshirt in a modern fit for everyday comfort.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">₹299</span><span class="old">₹399</span></div>
+            </div>
+            <button class="add-btn">Add to cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('jeans')" data-category="Fashion" data-brand="Nike" data-price="49" data-rating="4.5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/81BHS0c83XL._SY879_.jpg" alt="Jeans">
+            <h3>Jeans</h3>
+            <p class="product-desc">Regular fit jeans with durable stretch for everyday movement.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+              <div class="price-section"><span class="current">₹499</span><span class="old">₹799</span></div>
+            </div>
+            <button class="add-btn">Add to cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('hoodie')" data-category="Fashion" data-brand="Adidas" data-price="59" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41XXiwXboSL.jpg" alt="Hoodie">
+            <h3>Hoodie</h3>
+            <p class="product-desc">Cozy hoodie with soft inner fleece and modern silhouette.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">₹599</span><span class="old">₹899</span></div>
+            </div>
+            <button class="add-btn">Add to cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('jacket')" data-category="Fashion" data-brand="Puma" data-price="99" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/31gwdogyzKL._SY445_SX342_QL70_FMwebp_.jpg" alt="Jacket">
+            <h3>Jacket</h3>
+            <p class="product-desc">Lightweight jacket with sporty details and weather-ready style.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">₹400</span><span class="old">₹550</span></div>
+            </div>
+            <button class="add-btn">Add to cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('sunglasses')" data-category="Fashion" data-brand="Puma" data-price="59" data-rating="3.5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/51c-Kl0FsAL._SX679_.jpg" alt="Sunglasses">
+            <h3>Sunglasses</h3>
+            <p class="product-desc">Polarized lenses and modern frames for sunny days.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">₹250</span><span class="old">₹500</span></div>
+            </div>
+            <button class="add-btn">Add to cart</button>
+          </article>
+
+          <!-- ══ Home & Living ══ -->
+          <article class="product-card" onclick="openProduct('wall-clock')" data-category="Home & Living" data-brand="H&M" data-price="79" data-rating="4.5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/71lr5oHPIoL._SL1500_.jpg" alt="Wall Clock">
+            <h3>Wall Clock</h3>
+            <p class="product-desc">Minimal wall clock with soft tones and modern styling.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+              <div class="price-section"><span class="current">₹599</span><span class="old">₹1100</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('sofa-cushion')" data-category="Home & Living" data-brand="H&M" data-price="29" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/51mBwBQS-WL._SY300_SX300_QL70_FMwebp_.jpg" alt="Sofa Cushion">
+            <h3>Sofa Cushion</h3>
+            <p class="product-desc">Soft cushion with a premium fabric finish for comfortable living rooms.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">₹299</span><span class="old">₹499</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('table-lamp')" data-category="Home & Living" data-brand="Zara" data-price="39" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41RYx3nU7+L._SX342_SY445_QL70_FMwebp_.jpg" alt="Table Lamp">
+            <h3>Table Lamp</h3>
+            <p class="product-desc">Ambient tabletop lamp with warm glow for cozy corners.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">₹1000</span><span class="old">₹1500</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('plant-pot')" data-category="Home & Living" data-brand="Zara" data-price="24" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41nV+aan25L._SY300_SX300_QL70_FMwebp_.jpg" alt="Plant Pot">
+            <h3>Plant Pot</h3>
+            <p class="product-desc">Textured plant pot designed for green spaces and desktop decor.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">₹300</span><span class="old">₹500</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('bed-sheet')" data-category="Home & Living" data-brand="H&M" data-price="44" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/51y0xHiBPeL._SY300_SX300_QL70_FMwebp_.jpg" alt="Bed Sheet">
+            <h3>Bed Sheet</h3>
+            <p class="product-desc">Soft bed sheet set with a calming print for restful sleep.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">₹200</span><span class="old">₹400</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('storage-basket')" data-category="Home & Living" data-brand="Zara" data-price="35" data-rating="3.5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41IFBj0alBL._SY300_SX300_QL70_FMwebp_.jpg" alt="Storage Basket">
+            <h3>Storage Basket</h3>
+            <p class="product-desc">Stylish woven storage basket to keep living spaces neat and tidy.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">₹699</span><span class="old">₹1000</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+
+          <!-- ══ Beauty ══ -->
+          <article class="product-card" onclick="openProduct('lipstick')" data-category="Beauty" data-brand="Zara" data-price="19" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/415K-H0Xj9L._SY300_SX300_QL70_FMwebp_.jpg" alt="Lipstick">
+            <h3>Lipstick</h3>
+            <p class="product-desc">Rich pigment lipstick for bold color and smooth application.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">₹479</span><span class="old">₹500</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('face-serum')" data-category="Beauty" data-brand="H&M" data-price="25" data-rating="4.5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41KVFaMF0PL._SY300_SX300_QL70_FMwebp_.jpg" alt="Face Serum">
+            <h3>Face Serum</h3>
+            <p class="product-desc">Hydrating serum designed to brighten skin and reduce fine lines.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+              <div class="price-section"><span class="current">$250</span><span class="old">$397</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('moisturizer')" data-category="Beauty" data-brand="H&M" data-price="22" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41pzy3oF-vL._SY300_SX300_QL70_FMwebp_.jpg" alt="Moisturizer">
+            <h3>Moisturizer</h3>
+            <p class="product-desc">Light moisturizer for daily hydration and smooth skin texture.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">₹400</span><span class="old">₹500</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('perfume')" data-category="Beauty" data-brand="Zara" data-price="55" data-rating="4.5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41vKy+wRLLL._SY300_SX300_QL70_FMwebp_.jpg" alt="Perfume">
+            <h3>Perfume</h3>
+            <p class="product-desc">Signature fragrance with floral and woody notes for every occasion.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+              <div class="price-section"><span class="current">₹699</span><span class="old">₹799</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('makeup-kit')" data-category="Beauty" data-brand="H&M" data-price="49" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/51OCjo+2gwL._SY300_SX300_QL70_FMwebp_.jpg" alt="Makeup Kit">
+            <h3>Makeup Kit</h3>
+            <p class="product-desc">Complete set for eyes, lips and complexion in one elegant box.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">₹287</span><span class="old">₹450</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('face-wash')" data-category="Beauty" data-brand="H&M" data-price="15" data-rating="3.5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/31OCoI+zpkL._SY300_SX300_QL70_FMwebp_.jpg" alt="Face Wash">
+            <h3>Face Wash</h3>
+            <p class="product-desc">Refreshing cleanse with gentle foam for daily skincare.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">₹150</span><span class="old">₹245</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+
+          <!-- ══ Sports ══ -->
+          <article class="product-card" onclick="openProduct('running-shoes')" data-category="Sports" data-brand="Nike" data-price="99" data-rating="4.5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/61yZMzWP3AL._SY695_.jpg" alt="Running Shoes">
+            <h3>Running Shoes</h3>
+            <p class="product-desc">Performance running shoes with cushioning and breathable build.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+              <div class="price-section"><span class="current">₹999</span><span class="old">₹1299</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('dumbbells')" data-category="Sports" data-brand="Adidas" data-price="39" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/31fxA4Y5F9L._SY300_SX300_QL70_FMwebp_.jpg" alt="Dumbbells">
+            <h3>Dumbbells</h3>
+            <p class="product-desc">Set of durable dumbbells for strength training at home.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">₹1500</span><span class="old">₹2500</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('yoga-mat')" data-category="Sports" data-brand="Puma" data-price="29" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/31-qhKTumFL._SY300_SX300_QL70_FMwebp_.jpg" alt="Yoga Mat">
+            <h3>Yoga Mat</h3>
+            <p class="product-desc">Slip-resistant yoga mat for precise balance and stretching.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">₹299</span><span class="old">₹399</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('football')" data-category="Sports" data-brand="Nike" data-price="25" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/81qC0yen5JL._AC_SY300_SX300_QL70_FMwebp_.jpg" alt="Football">
+            <h3>Football</h3>
+            <p class="product-desc">Durable outdoors football built for smooth handling and play.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$599</span><span class="old">$900</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('cricket-bat')" data-category="Sports" data-brand="Adidas" data-price="59" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/418by3P4MyL._SY300_SX300_QL70_FMwebp_.jpg" alt="Cricket Bat">
+            <h3>Cricket Bat</h3>
+            <p class="product-desc">Lightweight cricket bat with excellent balance and power.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$450</span><span class="old">$900</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('water-bottle')" data-category="Sports" data-brand="Nike" data-price="19" data-rating="3.5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41dpbXiZbvL._SY300_SX300_QL70_FMwebp_.jpg" alt="Water Bottle">
+            <h3>Water Bottle</h3>
+            <p class="product-desc">Leakproof water bottle for workouts and everyday hydration.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$999</span><span class="old">2000</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+
+          <!-- ══ Books & More ══ -->
+          <article class="product-card" onclick="openProduct('novel')" data-category="Books & More" data-brand="H&M" data-price="12" data-rating="4.5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/71HrIA5gOGL._SY522_.jpg" alt="Novel">
+            <h3>Novel</h3>
+            <p class="product-desc">Captivating novel with a compelling story and memorable characters.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+              <div class="price-section"><span class="current">$120</span><span class="old">$180</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('notebook')" data-category="Books & More" data-brand="H&M" data-price="9" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41BczLImOAL._SY300_SX300_QL70_FMwebp_.jpg" alt="Notebook">
+            <h3>Notebook</h3>
+            <p class="product-desc">Premium ruled notebook for notes, journals and daily planning.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$576</span><span class="old">$999</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('diary')" data-category="Books & More" data-brand="Zara" data-price="14" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41jDmPhV-9L._SY300_SX300_QL70_FMwebp_.jpg" alt="Diary">
+            <h3>Diary</h3>
+            <p class="product-desc">Leather-inspired diary with premium pages for daily journaling.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$472</span><span class="old">$600</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('story-book')" data-category="Books & More" data-brand="H&M" data-price="11" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/81ExT8sUebL._SY342_.jpg" alt="Story Book">
+            <h3>Story Book</h3>
+            <p class="product-desc">Family-friendly story book with vivid illustrations and easy reading.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$119</span><span class="old">$200</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('pen-set')" data-category="Books & More" data-brand="HP" data-price="7" data-rating="3.5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41xueFOQ47L._SY300_SX300_QL70_FMwebp_.jpg" alt="Pen Set">
+            <h3>Pen Set</h3>
+            <p class="product-desc">Smooth writing pen set with elegant finish for every desk.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$100</span><span class="old">$120</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('study-planner')" data-category="Books & More" data-brand="Lenovo" data-price="13" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/31YXyJk9h7L._SY300_SX300_QL70_FMwebp_.jpg" alt="Study Planner">
+            <h3>Study Planner</h3>
+            <p class="product-desc">Smart planner for tracking goals, assignments and daily schedules.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$250</span><span class="old">$320</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+
+          <!-- ══ Accessories ══ -->
+          <article class="product-card" onclick="openProduct('leather-belt')" data-category="Accessories" data-brand="Zara" data-price="29" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/61aRAdQk9wL._SX679_.jpg" alt="Leather Belt">
+            <h3>Leather Belt</h3>
+            <p class="product-desc">Classic leather belt with premium buckle design.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$299</span><span class="old">$450</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('silk-scarf')" data-category="Accessories" data-brand="H&M" data-price="19" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/81gB9C2pWzL._SY879_.jpg" alt="Silk Scarf">
+            <h3>Silk Scarf</h3>
+            <p class="product-desc">Elegant silk scarf with vibrant patterns.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$499</span><span class="old">$600</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('winter-hat')" data-category="Accessories" data-brand="Zara" data-price="24" data-rating="4.5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/51iGQUagaQL._SX679_.jpg" alt="Winter Hat">
+            <h3>Winter Hat</h3>
+            <p class="product-desc">Cozy wool hat for winter style and warmth.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+              <div class="price-section"><span class="current">$240</span><span class="old">$360</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('wool-gloves')" data-category="Accessories" data-brand="Puma" data-price="15" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41rY8qVSTBL._SY300_SX300_QL70_FMwebp_.jpg" alt="Wool Gloves">
+            <h3>Wool Gloves</h3>
+            <p class="product-desc">Thermal wool gloves for extreme cold protection.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$150</span><span class="old">$249</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('leather-wallet')" data-category="Accessories" data-brand="H&M" data-price="39" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/71hnP4MhW0L._SL1500_.jpg" alt="Leather Wallet">
+            <h3>Leather Wallet</h3>
+            <p class="product-desc">Genuine leather wallet with RFID protection.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$340</span><span class="old">$599</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+
+          <!-- ══ Footwear ══ -->
+          <article class="product-card" onclick="openProduct('casual-sneakers')" data-category="Footwear" data-brand="Nike" data-price="89" data-rating="4.5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/71QBnIllQpL._SY625_.jpg" alt="Casual Sneakers">
+            <h3>Casual Sneakers</h3>
+            <p class="product-desc">Comfortable everyday sneakers with soft cushioning.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+              <div class="price-section"><span class="current">$2000</span><span class="old">$3500</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('beach-sandals')" data-category="Footwear" data-brand="Adidas" data-price="69" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/51YfRi+DaNL._SY695_.jpg" alt="Beach Sandals">
+            <h3>Beach Sandals</h3>
+            <p class="product-desc">Lightweight sandals perfect for summer and beach days.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$690</span><span class="old">$999</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('leather-boots')" data-category="Footwear" data-brand="Puma" data-price="119" data-rating="4.5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/71RtS5KzraL._SY695_.jpg" alt="Leather Boots">
+            <h3>Leather Boots</h3>
+            <p class="product-desc">Premium leather boots with ankle support.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+              <div class="price-section"><span class="current">$2245</span><span class="old">$3450</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('formal-shoes')" data-category="Footwear" data-brand="Nike" data-price="99" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/61w-Q38T2lL._SY695_.jpg" alt="Formal Shoes">
+            <h3>Formal Shoes</h3>
+            <p class="product-desc">Elegant formal shoes suitable for office and events.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$499</span><span class="old">$1499</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('flip-flops')" data-category="Footwear" data-brand="Adidas" data-price="45" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/61LDnti1d4L._SY695_.jpg" alt="Flip Flops">
+            <h3>Flip Flops</h3>
+            <p class="product-desc">Comfortable flip flops for casual wear and relaxation.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$250</span><span class="old">350</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+
+          <!-- ══ Mobile Phones ══ -->
+          <article class="product-card" onclick="openProduct('iphone-15-pro')" data-category="Mobile Phones" data-brand="Apple" data-price="999" data-rating="5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/61zVFiTawKL._SX679_.jpg" alt="">
+            <h3>Apple iPhone 17e </h3>
+            <p class="product-desc">Latest Apple flagship with advanced camera and A17 chip.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <div class="price-section"><span class="current">$64,900</span><span class="old">$65,500</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('galaxy-s24-ultra')" data-category="Mobile Phones" data-brand="Samsung" data-price="849" data-rating="4.5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41bebCedPML._SY300_SX300_QL70_FMwebp_.jpg" alt="Galaxy S24 Ultra">
+            <h3>Galaxy S24 Ultra</h3>
+            <p class="product-desc">Powerful Samsung flagship with exceptional display.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+              <div class="price-section"><span class="current">$1,30,999</span><span class="old">$1,69,999</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('xperia-1-vi')" data-category="Mobile Phones" data-brand="Sony" data-price="799" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41+ciN8P4FL._SY300_SX300_QL70_FMwebp_.jpg" alt="Xperia 1 VI">
+            <h3>iQOO Z10R 5G</h3>
+            <p class="product-desc">Premium phone with cinema-grade display.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$₹24,999 </span><span class="old">$₹34,999 </span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('galaxy-a55')" data-category="Mobile Phones" data-brand="Samsung" data-price="449" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/714QJQZszoL._AC_UY327_FMwebp_QL65_.jpg" alt="Galaxy A55">
+            <h3>Galaxy M17</h3>
+            <p class="product-desc">Affordable Samsung with great performance.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$14,499</span><span class="old">$54,999</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('oneplus-12')" data-category="Mobile Phones" data-brand="Dell" data-price="599" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41C10ZGQQlL._SY300_SX300_QL70_FMwebp_.jpg" alt="OnePlus 12">
+            <h3>OnePlus 13s</h3>
+            <p class="product-desc">Fast and smooth OnePlus flagship experience.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$599</span><span class="old">$749</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+
+          <!-- ══ Laptops ══ -->
+          <article class="product-card" onclick="openProduct('macbook-pro-16')" data-category="Laptops" data-brand="Apple" data-price="1299" data-rating="5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/21rNdT+z+iL._SX342_SY445_QL70_FMwebp_.jpg " alt="MacBook Pro">
+            <h3>MacBook Pro 16</h3>
+            <p class="product-desc">Powerful MacBook with M3 Pro chip and stunning display.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <div class="price-section"><span class="current">$11,299</span><span class="old">$12,599</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('dell-xps-15')" data-category="Laptops" data-brand="Dell" data-price="749" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41jR0yD3UpL._SY300_SX300_QL70_FMwebp_.jpg" alt="XPS 15">
+            <h3>Dell XPS 15</h3>
+            <p class="product-desc">Premium ultrabook with InfinityEdge display.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$56,000</span><span class="old">$58,000</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('thinkpad-x1-carbon')" data-category="Laptops" data-brand="Lenovo" data-price="649" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41WQri1XzuL._SY300_SX300_QL70_FMwebp_.jpg" alt="ThinkPad X1">
+            <h3>ThinkPad X1 Carbon</h3>
+            <p class="product-desc">Business laptop with exceptional build quality.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$87,500</span><span class="old">$89,000</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('hp-pavilion-14')" data-category="Laptops" data-brand="HP" data-price="549" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/413aCPTSS9L._SY300_SX300_QL70_FMwebp_.jpg" alt="Pavilion 14">
+            <h3>HP Pavilion </h3>
+            <p class="product-desc">Lightweight laptop perfect for work and entertainment.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$78000</span><span class="old">$79000</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+
+          <!-- ══ Watches ══ -->
+          <article class="product-card" onclick="openProduct('apple-watch-ultra')" data-category="Watches" data-brand="Apple" data-price="399" data-rating="5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/81STyydHGCL._SX679_.jpg" alt="Apple Watch Ultra">
+            <h3>Apple Watch Ultra</h3>
+            <p class="product-desc">Rugged smartwatch with advanced health features.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <div class="price-section"><span class="current">$84000</span><span class="old">$89000</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('galaxy-watch-6-classic')" data-category="Watches" data-brand="Samsung" data-price="349" data-rating="4.5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/71sRBqqrOpL._SX522_.jpg" alt="Galaxy Watch 6">
+            <h3>Galaxy Watch 6 Classic</h3>
+            <p class="product-desc">Elegant smartwatch with rotating bezel.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+              <div class="price-section"><span class="current">$5999</span><span class="old">$7000</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('fossil-gen-6-smartwatch')" data-category="Watches" data-brand="Sony" data-price="199" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/51LM7QSd+6L._SY300_SX300_QL70_FMwebp_.jpg" alt="Fossil Gen 6">
+            <h3>Fossil Gen 6 Smartwatch</h3>
+            <p class="product-desc">Stylish smartwatch with fitness tracking.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$19,999</span><span class="old">$20,999</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('titan-smart-watch')" data-category="Watches" data-brand="Boat" data-price="89" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41bKzDPHAHL._SY300_SX300_QL70_FMwebp_.jpg" alt="Titan Smart Watch">
+            <h3>Titan Smart Watch</h3>
+            <p class="product-desc">Affordable smartwatch with sports tracking.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$3999</span><span class="old">$4999</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+
+          <!-- ══ Bags ══ -->
+          <article class="product-card" onclick="openProduct('travel-backpack')" data-category="Bags" data-brand="Zara" data-price="119" data-rating="4.5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/61EcNdNj9wL._SX679_.jpg" alt="Travel Backpack">
+            <h3>Travel Backpack</h3>
+            <p class="product-desc">Spacious backpack with multiple compartments for travel.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+              <div class="price-section"><span class="current">$999</span><span class="old">$1500</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('crossbody-bag')" data-category="Bags" data-brand="H&M" data-price="89" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/51eLUcGDZJL._SY695_.jpg" alt="Crossbody Bag">
+            <h3>Crossbody Bag</h3>
+            <p class="product-desc">Stylish crossbody bag for daily commuting.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$399</span><span class="old">$550</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('laptop-bag')" data-category="Bags" data-brand="Zara" data-price="99" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41zTvjLbxuL._SY300_SX300_QL70_FMwebp_.jpg" alt="Laptop Bag">
+            <h3>Laptop Bag</h3>
+            <p class="product-desc">Protective laptop bag with cushioning.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$299</span><span class="old">$450</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('sports-duffel-bag')" data-category="Bags" data-brand="Puma" data-price="79" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/71NCBNSS4oL._SL1500_.jpg" alt="Sports Duffel">
+            <h3>Sports Duffel Bag</h3>
+            <p class="product-desc">Durable gym and sports bag with shoulder strap.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$500</span><span class="old">$1400</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+
+          <!-- ══ Jewellery ══ -->
+          <article class="product-card" onclick="openProduct('gold-necklace')" data-category="Jewellery" data-brand="H&M" data-price="69" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/51Y+9RhLOoL._SY695_.jpg" alt="Gold Necklace">
+            <h3>Gold Necklace</h3>
+            <p class="product-desc">Elegant 18K gold plated necklace with pendant.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$597</span><span class="old">$699</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('diamond-ring')" data-category="Jewellery" data-brand="Zara" data-price="49" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/51UdZMG3b6L._SY695_.jpg" alt="Diamond Ring">
+            <h3>Diamond Ring</h3>
+            <p class="product-desc">Sparkling diamond ring with elegant design.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$29,949</span><span class="old">$34,331</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('silver-bracelet')" data-category="Jewellery" data-brand="H&M" data-price="39" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/51aIvHyXPiL._SY695_.jpg" alt="Silver Bracelet">
+            <h3>Silver Bracelet</h3>
+            <p class="product-desc">Beautiful silver bracelet with charm details.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$1500</span><span class="old">$2000</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('pearl-earrings')" data-category="Jewellery" data-brand="Zara" data-price="29" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/81-UvQqrWrL._SY625_.jpg" alt="Pearl Earrings">
+            <h3>Pearl Earrings</h3>
+            <p class="product-desc">Elegant pearl earrings for special occasions.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$299</span><span class="old">$499</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+
+          <!-- ══ Gaming ══ -->
+          <article class="product-card" onclick="openProduct('playstation-5')" data-category="Gaming" data-brand="Sony" data-price="499" data-rating="5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/31nh0udpAKL._SX342_SY445_QL70_FMwebp_.jpg" alt="PS5 Console">
+            <h3>PlayStation 5</h3>
+            <p class="product-desc">Latest PlayStation console with 4K gaming.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <div class="price-section"><span class="current">$6099</span><span class="old">$7000</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('xbox-series-x')" data-category="Gaming" data-brand="Logitech" data-price="369" data-rating="4.5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/31UsfdkF1dL._SX679_.jpg" alt="Xbox Series X">
+            <h3>Xbox Series X</h3>
+            <p class="product-desc">Powerful Microsoft gaming console for performance.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+              <div class="price-section"><span class="current">$84,000</span><span class="old">$90,000</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('gaming-laptop-rtx-4090')" data-category="Gaming" data-brand="Dell" data-price="1599" data-rating="4.5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/71hrfXUTzML._SX679_.jpg" alt="Gaming Laptop">
+            <h3>Gaming Laptop RTX 4090</h3>
+            <p class="product-desc">High-end gaming laptop with RTX 4090 GPU.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+              <div class="price-section"><span class="current">$40,000</span><span class="old">$42,000</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('gaming-headset-rgb')" data-category="Gaming" data-brand="Logitech" data-price="129" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41x4-FBtJZL._SY300_SX300_QL70_FMwebp_.jpg" alt="Gaming Headset">
+            <h3>Gaming Headset RGB</h3>
+            <p class="product-desc">Immersive gaming headset with RGB lighting.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$1200</span><span class="old">$1400</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+
+          <!-- ══ Furniture ══ -->
+          <article class="product-card" onclick="openProduct('wooden-dining-table')" data-category="Furniture" data-brand="H&M" data-price="299" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/51qHQ1snZ4L._SY300_SX300_QL70_FMwebp_.jpg" alt="Dining Table">
+            <h3>Wooden Dining Table</h3>
+            <p class="product-desc">Solid wood dining table with seating for 6.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$34,999</span><span class="old">$49,999</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('ergonomic-office-chair')" data-category="Furniture" data-brand="Zara" data-price="199" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/51+8fdKhSoL._SY300_SX300_QL70_FMwebp_.jpg" alt="Office Chair">
+            <h3>Ergonomic Office Chair</h3>
+            <p class="product-desc">Comfortable office chair with lumbar support.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$7999</span><span class="old">$8999</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('l-shaped-sofa')" data-category="Furniture" data-brand="H&M" data-price="599" data-rating="4.5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41zV-+RinGL._SY300_SX300_QL70_FMwebp_.jpg" alt="L-Shaped Sofa">
+            <h3>L-Shaped Sofa</h3>
+            <p class="product-desc">Modern L-shaped sofa with comfortable seating.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+              <div class="price-section"><span class="current">$35,000</span><span class="old">$79,000</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+
+          <!-- ══ Kitchen ══ -->
+          <article class="product-card" onclick="openProduct('microwave-oven')" data-category="Kitchen" data-brand="Sony" data-price="89" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41JFzwva1xL._SX342_SY445_QL70_FMwebp_.jpg" alt="Microwave Oven">
+            <h3>Microwave Oven</h3>
+            <p class="product-desc">Compact microwave with multiple power settings.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$11,500</span><span class="old">$12,999</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('coffee-maker')" data-category="Kitchen" data-brand="Boat" data-price="49" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41qqSDg9ydL._SY300_SX300_QL70_FMwebp_.jpg" alt="Coffee Maker">
+            <h3>Coffee Maker</h3>
+            <p class="product-desc">Automatic coffee maker for perfect brew every time.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$16,999</span><span class="old">$17,999</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('high-power-blender')" data-category="Kitchen" data-brand="Boat" data-price="59" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/31Si-ov6pEL._SY300_SX300_QL70_FMwebp_.jpg" alt="Blender">
+            <h3>High Power Blender</h3>
+            <p class="product-desc">Powerful blender for smoothies and soups.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$5679</span><span class="old">$6000</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+
+          <!-- ══ Toys ══ -->
+          <article class="product-card" onclick="openProduct('action-figures-set')" data-category="Toys" data-brand="H&M" data-price="29" data-rating="4.5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41mA99wo2cL._SY300_SX300_QL70_FMwebp_.jpg" alt="Action Figures Set">
+            <h3>Action Figures Set</h3>
+            <p class="product-desc">Collectible action figures set with details.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+              <div class="price-section"><span class="current">$699</span><span class="old">$900</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('3d-puzzle-set')" data-category="Toys" data-brand="H&M" data-price="24" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/51TFg0-qhpL._SY300_SX300_QL70_FMwebp_.jpg" alt="Puzzle Set">
+            <h3>3D Puzzle Set</h3>
+            <p class="product-desc">Complex 3D puzzles for brain development.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$799</span><span class="old">$1000</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('board-games-collection')" data-category="Toys" data-brand="Puma" data-price="39" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/519KYS-FS-L._SX300_SY300_QL70_FMwebp_.jpg" alt="Board Games">
+            <h3>Board Games Collection</h3>
+            <p class="product-desc">Fun collection of classic and modern board games.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$399</span><span class="old">$599</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+
+          <!-- ══ Groceries ══ -->
+          <article class="product-card" onclick="openProduct('organic-milk-1l')" data-category="Groceries" data-brand="Sony" data-price="4" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41KDdmJ18CL._SY300_SX300_QL70_FMwebp_.jpg" alt="Organic Milk">
+            <h3>Organic Milk 1L</h3>
+            <p class="product-desc">Fresh organic milk from local dairy farms.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$340</span><span class="old">$350</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('whole-wheat-bread')" data-category="Groceries" data-brand="H&M" data-price="3" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41fpnNq+aEL._SY300_SX300_QL70_FMwebp_.jpg" alt="Whole Wheat Bread">
+            <h3>Whole Wheat Bread</h3>
+            <p class="product-desc">Fresh whole wheat bread daily baked.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$50</span><span class="old">$80</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('basmati-rice-2kg')" data-category="Groceries" data-brand="Boat" data-price="8" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41k4f4K0nKL._SY300_SX300_QL70_FMwebp_.jpg" alt="Basmati Rice">
+            <h3>Basmati Rice 2kg</h3>
+            <p class="product-desc">Premium long grain basmati rice.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$800</span><span class="old">$1200</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+
+          <!-- ══ Health & Fitness ══ -->
+          <article class="product-card" onclick="openProduct('adjustable-dumbbells-set')" data-category="Health & Fitness" data-brand="Nike" data-price="199" data-rating="4.5">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/418JwU0awwL._SY300_SX300_QL70_FMwebp_.jpg" alt="Adjustable Dumbbells">
+            <h3>Adjustable Dumbbells Set</h3>
+            <p class="product-desc">Adjustable weight dumbbells from 5-25kg.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+              <div class="price-section"><span class="current">$2450</span><span class="old">$6000</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('resistance-bands-set')" data-category="Health & Fitness" data-brand="Adidas" data-price="89" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41q8rFUPE8L._SY300_SX300_QL70_FMwebp_.jpg" alt="Resistance Bands">
+            <h3>Resistance Bands Set</h3>
+            <p class="product-desc">5 piece resistance band set for full body workout.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$899</span><span class="old">$1290</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+          <article class="product-card" onclick="openProduct('whey-protein-powder')" data-category="Health & Fitness" data-brand="Boat" data-price="39" data-rating="4">
+            <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+            <img src="https://m.media-amazon.com/images/I/41nUibL0RlL._SY300_SX300_QL70_FMwebp_.jpg" alt="Protein Powder">
+            <h3>Whey Protein Powder</h3>
+            <p class="product-desc">Premium whey protein for muscle building.</p>
+            <div class="product-meta">
+              <div class="rating-row"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div class="price-section"><span class="current">$399</span><span class="old">$599</span></div>
+            </div>
+            <button class="add-btn">Add to Cart</button>
+          </article>
+
+  
+      </section>
+    </div>
+  </main>
+
+  <footer class="page-footer">
+    <p>ShopEase © Your modern shopping destination with fast delivery and trusted service.</p>
+    <p>©  All Rights Reserved.</p>
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="cart.js"></script>
+  <script src="search.js"></script>
+  <script>
+    // Filters
+    
+    const categoryButtons  = document.querySelectorAll('.category-chip');
+    const brandCheckboxes  = document.querySelectorAll('.brand-checkbox');
+    const ratingCheckboxes = document.querySelectorAll('.rating-checkbox');
+    const priceRange       = document.getElementById('priceRange');
+    const priceValue       = document.getElementById('priceValue');
+    const sortSelect       = document.getElementById('sortSelect');
+    const productGrid      = document.getElementById('productGrid');
+    const productCards     = document.querySelectorAll('.product-card');
+
+    function applyFilters() {
+      const selectedCategory = document.querySelector('.category-chip.active').dataset.category;
+      const selectedBrands   = [...brandCheckboxes].filter(c => c.checked).map(c => c.value);
+      const selectedRatings  = [...ratingCheckboxes].filter(c => c.checked).map(c => parseFloat(c.value));
+      const maxPrice         = Number(priceRange.value);
+
+      productCards.forEach(card => {
+        let visible = true;
+        if (selectedCategory !== 'all') {
+          const brandMatch  = selectedBrands.length === 0 || selectedBrands.includes(card.dataset.brand);
+          const priceMatch  = Number(card.dataset.price) <= maxPrice;
+          const ratingMatch = selectedRatings.length === 0 || selectedRatings.some(m => Number(card.dataset.rating) >= m);
+          visible = card.dataset.category === selectedCategory && brandMatch && priceMatch && ratingMatch;
+        }
+        card.classList.toggle('hidden', !visible);
+      });
+    }
+
+    categoryButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        categoryButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyFilters();
+      });
+    });
+    brandCheckboxes.forEach(c  => c.addEventListener('change', applyFilters));
+    ratingCheckboxes.forEach(c => c.addEventListener('change', applyFilters));
+    priceRange.addEventListener('input', () => {
+      priceValue.textContent = `$${priceRange.value}`;
+      applyFilters();
+    });
+
+    // Sort
+    sortSelect.addEventListener('change', () => {
+      const cards = [...productCards].filter(c => !c.classList.contains('hidden'));
+      const val   = sortSelect.value;
+      cards.sort((a, b) => {
+        if (val === 'low')  return Number(a.dataset.price) - Number(b.dataset.price);
+        if (val === 'high') return Number(b.dataset.price) - Number(a.dataset.price);
+        return 0;
+      });
+      cards.forEach(c => productGrid.appendChild(c));
+    });
+
+    // Wishlist toggle
+    document.querySelectorAll('.wishlist-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const icon = btn.querySelector('i');
+        icon.classList.toggle('fa-regular');
+        icon.classList.toggle('fa-solid');
+        icon.classList.toggle('active');
+      });
+    });
+
+    // Add to Cart
+    document.querySelectorAll('.add-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const card = btn.closest('.product-card');
+        const productId = card?.getAttribute('onclick')?.match(/openProduct\('([^']+)'\)/)?.[1];
+        const product = products[productId];
+
+         if(product){
+
+        addToCart({
+            id: product.id || productId,
+            name: product.name,
+            price: product.price,
+            image: product.image || product.images?.[0]
+        });
+      }
+      });
+    });
+    function openProduct(productId) {
+      const product = products[productId];
+
+      if (!product) return;
+
+      localStorage.setItem('selectedProduct', JSON.stringify(product));
+      window.location.href = 'product-details.html';
+    }
+
+    <!---search product-->
+
+    const searchInput = document.getElementById("searchInput");
+
+if(searchInput){
+
+    searchInput.addEventListener("keyup", function(){
+
+        const value = this.value.toLowerCase();
+
+        const products =
+            document.querySelectorAll(".product-card,.category-card");
+
+        products.forEach(item=>{
+
+            const text = item.textContent.toLowerCase();
+
+            if(text.includes(value)){
+                item.style.display = "";
+            }else{
+                item.style.display = "none";
+            }
+
+        });
+
+    });
+
+}
+  </script>
+
+  
+</body>
+</html>

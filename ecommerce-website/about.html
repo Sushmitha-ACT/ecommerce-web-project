@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ShopEase | About Us</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+body{
+margin:0;
+background:#faf7f7;
+font-family:'Segoe UI',Arial,sans-serif;
+color:#111;
+}
+
+
+/* HERO */
+
+.page-banner{
+width:min(1180px,calc(100% - 40px));
+margin:30px auto;
+background:linear-gradient(135deg,#fff1f1,#fff);
+border-radius:30px;
+padding:45px;
+display:grid;
+grid-template-columns:1fr 380px;
+gap:35px;
+align-items:center;
+}
+
+.page-banner h1{
+font-size:48px;
+margin:15px 0;
+}
+
+.page-banner p{
+color:#666;
+font-size:17px;
+line-height:1.8;
+}
+
+.hero-visual{
+background:white;
+padding:20px;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,.08);
+}
+
+.hero-visual img{
+width:100%;
+border-radius:20px;
+}
+
+
+/* CONTENT */
+
+.content-wrap{
+max-width:1180px;
+margin:auto;
+padding:20px;
+}
+
+.about-section{
+display:grid;
+gap:45px;
+}
+
+.eyebrow{
+color:#ff3b3b;
+font-weight:700;
+letter-spacing:1px;
+text-transform:uppercase;
+}
+
+.section-intro h2{
+font-size:36px;
+}
+
+.section-intro p{
+color:#666;
+line-height:1.8;
+}
+
+
+/* STORY */
+
+.story-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+}
+
+.story-card{
+background:white;
+padding:35px;
+border-radius:25px;
+box-shadow:0 10px 35px rgba(0,0,0,.06);
+}
+
+.story-card p{
+color:#666;
+line-height:1.8;
+}
+
+
+/* WHY */
+
+.why-grid{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:20px;
+}
+
+.why-card{
+background:white;
+padding:28px;
+border-radius:22px;
+box-shadow:0 8px 25px rgba(0,0,0,.06);
+transition:.3s;
+}
+
+.why-card:hover{
+transform:translateY(-8px);
+}
+
+.why-card i{
+font-size:28px;
+color:#ff4d4d;
+}
+
+.why-card p{
+color:#666;
+}
+
+
+/* STATS */
+
+.stats-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+}
+
+.stat-card{
+background:white;
+padding:35px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 8px 25px rgba(0,0,0,.06);
+}
+
+.stat-card strong{
+display:block;
+font-size:38px;
+color:#ff3b3b;
+}
+
+
+/* TEAM */
+
+.team-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:25px;
+}
+
+.team-card{
+background:white;
+padding:25px;
+border-radius:30px;
+text-align:center;
+box-shadow:0 15px 35px rgba(0,0,0,.08);
+transition:.4s;
+position:relative;
+overflow:hidden;
+}
+
+.team-card:hover{
+transform:translateY(-12px);
+box-shadow:0 25px 50px rgba(0,0,0,.15);
+}
+
+.team-card:before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+height:6px;
+width:100%;
+background:#ff3b3b;
+}
+
+.team-card img{
+width:140px;
+height:140px;
+border-radius:50%;
+object-fit:cover;
+margin-top:15px;
+border:5px solid #fff1f1;
+transition:.4s;
+}
+
+.team-card:hover img{
+transform:scale(1.1);
+}
+
+.team-card span{
+display:block;
+margin-top:18px;
+color:#ff3b3b;
+font-weight:700;
+font-size:13px;
+letter-spacing:1px;
+}
+
+.team-card h3{
+font-size:24px;
+margin:10px 0;
+}
+
+.team-card p{
+color:#666;
+line-height:1.7;
+}
+
+.team-social{
+display:flex;
+justify-content:center;
+gap:12px;
+margin-top:20px;
+}
+
+.team-social i{
+width:35px;
+height:35px;
+border-radius:50%;
+background:#f5f5f5;
+display:flex;
+align-items:center;
+justify-content:center;
+transition:.3s;
+}
+
+.team-social i:hover{
+background:#ff3b3b;
+color:white;
+}
+
+
+/* TESTIMONIAL */
+
+.testimonial-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.testimonial-card{
+background:white;
+padding:35px;
+border-radius:25px;
+box-shadow:0 8px 25px rgba(0,0,0,.06);
+}
+
+.testimonial-card p{
+color:#666;
+line-height:1.8;
+}
+
+
+/* FOOTER */
+
+.page-footer{
+text-align:center;
+padding:40px;
+color:#9f9f9f;
+}
+
+
+@media(max-width:1000px){
+
+.page-banner,
+.story-grid,
+.why-grid,
+.stats-grid,
+.team-grid,
+.testimonial-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<nav>
+<div class="logo">
+<i class="fa-solid fa-bag-shopping" style="font-size:30px;"></i>
+<h2>ShopEase</h2>
+</div>
+
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="products.html">Products</a>
+<a class="active" href="categories.html">Categories</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact us</a>
+</div>
+
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="Search products...">
+<i class="fa-solid fa-magnifying-glass"></i>
+</div>
+
+<div class="user-container" onclick="window.location.href='user.html'">
+<i class="fa-solid fa-user"></i>
+</div>
+
+<div class="cart-container" onclick="window.location.href='cart.html'">
+<i class="fa-solid fa-cart-shopping"></i>
+<span id="cart-count">0</span>
+</div>
+
+</nav>
+
+
+
+<section class="page-banner">
+
+<div>
+
+<span class="eyebrow">About ShopEase</span>
+
+<h1>Making Shopping Simple & Better</h1>
+
+<p>
+ShopEase is a modern online marketplace where customers discover quality products, trusted brands and smooth shopping experience.
+</p>
+
+</div>
+
+
+<div class="hero-visual">
+
+<img src="https://static.vecteezy.com/system/resources/previews/016/999/059/large_2x/graphic-flat-design-drawing-young-woman-choosing-shopping-items-on-a-giant-laptop-screen-digital-lifestyle-with-internet-and-gadget-concept-online-store-technology-cartoon-style-illustration-vector.jpg">
+
+</div>
+
+</section>
+
+
+
+<main class="content-wrap">
+
+<section class="about-section">
+
+
+<div class="section-intro">
+
+<span class="eyebrow">Our Story</span>
+
+<h2>Built for modern shoppers</h2>
+
+<p>
+ShopEase started with a simple mission to make online shopping easy, secure and enjoyable.
+</p>
+
+</div>
+
+
+
+<div class="story-grid">
+
+<div class="story-card">
+
+<h3>Our Journey</h3>
+
+<p>
+We focus on quality products, trusted brands and customer satisfaction.
+</p>
+
+</div>
+
+
+<div class="story-card">
+
+<h3>Mission & Vision</h3>
+
+<p>
+Creating a premium shopping experience for every customer.
+</p>
+
+</div>
+
+</div>
+
+
+
+<span class="eyebrow">Why Choose Us</span>
+
+
+<div class="why-grid">
+
+<div class="why-card">
+<i class="fa-solid fa-award"></i>
+<h3>Quality</h3>
+<p>Premium products.</p>
+</div>
+
+<div class="why-card">
+<i class="fa-solid fa-shield-halved"></i>
+<h3>Secure</h3>
+<p>Safe payments.</p>
+</div>
+
+<div class="why-card">
+<i class="fa-solid fa-truck-fast"></i>
+<h3>Delivery</h3>
+<p>Fast shipping.</p>
+</div>
+
+<div class="why-card">
+<i class="fa-solid fa-rotate-left"></i>
+<h3>Returns</h3>
+<p>Easy returns.</p>
+</div>
+
+<div class="why-card">
+<i class="fa-solid fa-headset"></i>
+<h3>Support</h3>
+<p>24/7 help.</p>
+</div>
+
+</div>
+
+
+
+<span class="eyebrow">Our Impact</span>
+
+<div class="stats-grid">
+
+<div class="stat-card"><strong>10K+</strong>Customers</div>
+<div class="stat-card"><strong>5K+</strong>Products</div>
+<div class="stat-card"><strong>50+</strong>Brands</div>
+<div class="stat-card"><strong>99%</strong>Satisfaction</div>
+
+</div>
+
+
+
+<span class="eyebrow">Meet Our Team</span>
+
+
+<div class="team-grid">
+
+
+<div class="team-card">
+
+<img src="https://i.pinimg.com/736x/b9/03/7b/b9037b29fc072ffaedd138e4c5153b71.jpg">
+
+<span>FOUNDER</span>
+
+<h3>Ari Sharma</h3>
+
+<p>Leading ShopEase with creative ideas.</p>
+
+<div class="team-social">
+<i class="fa-brands fa-instagram"></i>
+<i class="fa-brands fa-linkedin"></i>
+<i class="fa-brands fa-twitter"></i>
+</div>
+
+</div>
+
+
+
+<div class="team-card">
+
+<img src="womens.jpg">
+
+<span>DESIGNER</span>
+
+<h3>Priya Singh</h3>
+
+<p>Creating beautiful shopping designs.</p>
+
+<div class="team-social">
+<i class="fa-brands fa-instagram"></i>
+<i class="fa-brands fa-linkedin"></i>
+<i class="fa-brands fa-behance"></i>
+</div>
+
+</div>
+
+
+
+<div class="team-card">
+
+<img src="https://i.pinimg.com/originals/db/b7/96/dbb796f78a0faec5f4ad7ca48ff35482.png">
+
+<span>DEVELOPER</span>
+
+<h3>Rohan Patel</h3>
+
+<p>Building smooth web experiences.</p>
+
+<div class="team-social">
+<i class="fa-brands fa-github"></i>
+<i class="fa-brands fa-linkedin"></i>
+<i class="fa-brands fa-twitter"></i>
+</div>
+
+</div>
+
+
+
+<div class="team-card">
+
+<img src="https://static.vecteezy.com/system/resources/previews/038/974/578/non_2x/ai-generated-professional-portrait-of-a-competent-woman-free-photo.jpg">
+
+<span>SUPPORT</span>
+
+<h3>Neha Verma</h3>
+
+<p>Helping customers every day.</p>
+
+<div class="team-social">
+<i class="fa-solid fa-envelope"></i>
+<i class="fa-solid fa-headset"></i>
+</div>
+
+</div>
+
+
+</div>
+
+
+
+<span class="eyebrow">Customer Reviews</span>
+
+<div class="testimonial-grid">
+
+<div class="testimonial-card">
+<p>Amazing shopping experience and fast delivery.</p>
+<strong>Maya K.</strong>
+</div>
+
+<div class="testimonial-card">
+<p>Clean website and excellent support.</p>
+<strong>Arjun D.</strong>
+</div>
+
+<div class="testimonial-card">
+<p>Feels like a premium shopping app.</p>
+<strong>Sanya R.</strong>
+</div>
+
+</div>
+
+
+</section>
+
+</main>
+
+
+
+<footer class="page-footer">
+
+ShopEase © Your modern shopping destination with fast delivery and trusted service
+
+</footer>
+
+
+</body>
+</html>

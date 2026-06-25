@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Checkout</title>
+
+
+<style>
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+
+body{
+
+    background:#f5f5f5;
+
+    padding:35px;
+
+}
+
+
+
+/* MAIN */
+
+.checkout-container{
+
+    max-width:1250px;
+
+    margin:auto;
+
+}
+
+
+.checkout-title{
+
+    font-size:36px;
+
+    font-weight:700;
+
+    margin-bottom:30px;
+
+    color:#111;
+
+}
+
+
+
+
+
+.checkout-grid{
+
+
+    display:grid;
+
+    grid-template-columns: 1fr 380px;
+
+    gap:25px;
+
+
+}
+
+
+
+
+
+
+.card{
+
+
+    background:#fff;
+
+    border-radius:20px;
+
+    padding:28px;
+
+    margin-bottom:25px;
+
+
+    box-shadow:
+
+    0 4px 18px rgba(0,0,0,0.08);
+
+
+}
+
+
+
+.card-title{
+
+
+    font-size:23px;
+
+    font-weight:700;
+
+    margin-bottom:22px;
+
+
+}
+
+
+
+
+
+
+
+/* ADDRESS */
+
+
+.address-box{
+
+
+    border:1px solid #eee;
+
+    border-radius:15px;
+
+    padding:20px;
+
+
+    background:#fafafa;
+
+
+    line-height:1.7;
+
+
+}
+
+
+
+.address-name{
+
+
+    font-size:18px;
+
+    font-weight:bold;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* PRODUCTS */
+
+
+
+.item{
+
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+
+    padding:18px 0;
+
+
+    border-bottom:1px solid #eee;
+
+
+}
+
+
+
+.item:last-child{
+
+    border-bottom:none;
+
+}
+
+
+
+
+.product-info{
+
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:5px;
+
+
+}
+
+
+
+.product-name{
+
+
+    font-size:17px;
+
+    font-weight:600;
+
+
+}
+
+
+.product-qty{
+
+
+    color:#777;
+
+}
+
+
+
+
+
+.product-price{
+
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    color:#e60000;
+
+
+}
+
+
+
+
+
+
+
+
+/* PAYMENT */
+
+
+.payment-option{
+
+
+    display:flex;
+
+    align-items:center;
+
+
+    gap:15px;
+
+
+    padding:16px;
+
+
+    margin-bottom:12px;
+
+
+    border:1px solid #ddd;
+
+
+    border-radius:14px;
+
+
+    cursor:pointer;
+
+
+    transition:.2s;
+
+
+}
+
+
+
+
+.payment-option:hover{
+
+
+    border-color:#ff1f1f;
+
+    background:#fff7f7;
+
+
+}
+
+
+
+.payment-option input{
+
+
+    width:20px;
+
+    height:20px;
+
+
+}
+
+
+
+
+
+
+
+
+/* RIGHT SUMMARY */
+
+
+
+.summary-card{
+
+
+    position:sticky;
+
+    top:20px;
+
+
+}
+
+
+
+.summary-line{
+
+
+    display:flex;
+
+
+    justify-content:space-between;
+
+
+    margin:18px 0;
+
+
+    font-size:17px;
+
+
+    color:#444;
+
+
+}
+
+
+
+
+
+.summary-total{
+
+
+    display:flex;
+
+
+    justify-content:space-between;
+
+
+    border-top:1px solid #ddd;
+
+
+    padding-top:22px;
+
+
+    margin-top:20px;
+
+
+    font-size:27px;
+
+
+    font-weight:700;
+
+
+}
+
+
+
+
+
+.pay-btn{
+
+
+    width:100%;
+
+
+    margin-top:30px;
+
+
+    padding:16px;
+
+
+    border:none;
+
+
+    border-radius:35px;
+
+
+    background:#ff1f1f;
+
+
+    color:white;
+
+
+    font-size:18px;
+
+
+    font-weight:bold;
+
+
+    cursor:pointer;
+
+
+}
+
+
+
+
+
+.pay-btn:hover{
+
+
+    background:#d90000;
+
+
+}
+
+
+
+
+
+
+
+.secure{
+
+
+    margin-top:18px;
+
+
+    text-align:center;
+
+
+    color:#777;
+
+
+    font-size:14px;
+
+
+}
+
+
+
+
+
+
+
+.empty{
+
+
+    text-align:center;
+
+
+    padding:40px;
+
+
+    font-size:22px;
+
+
+    color:#777;
+
+
+}
+
+
+
+
+
+
+@media(max-width:900px){
+
+
+.checkout-grid{
+
+
+grid-template-columns:1fr;
+
+
+}
+
+
+.summary-card{
+
+position:relative;
+
+}
+
+
+}
+
+
+
+
+</style>
+
+
+</head>
+
+
+
+
+<body>
+
+
+
+
+
+<div class="checkout-container">
+
+
+
+
+
+<h1 class="checkout-title">
+
+Checkout
+
+</h1>
+
+
+
+
+
+
+<div class="checkout-grid">
+
+
+
+
+
+
+
+<!-- LEFT SECTION -->
+
+
+<div>
+
+
+
+
+
+<div class="card">
+
+
+<div class="card-title">
+
+Delivery Address
+
+</div>
+
+
+
+
+<div class="address-box">
+
+
+<div class="address-name">
+
+ShopEase Customer
+
+</div>
+
+
+Chennai, Tamil Nadu<br>
+
+600009<br>
+
+India
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="card">
+
+
+
+<div class="card-title">
+
+Order Items
+
+</div>
+
+
+
+
+<div id="items"></div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="card">
+
+
+<div class="card-title">
+
+Payment Method
+
+</div>
+
+
+
+
+
+<label class="payment-option">
+
+
+<input type="radio" name="payment" value="upi" checked>
+
+
+UPI Payment
+
+
+</label>
+
+
+
+
+
+<label class="payment-option">
+
+
+<input type="radio" name="payment" value="card">
+
+
+Credit / Debit Card
+
+
+</label>
+
+
+
+
+
+<label class="payment-option">
+
+
+<input type="radio" name="payment" value="netbanking">
+
+
+Net Banking
+
+
+</label>
+
+
+
+
+
+<label class="payment-option">
+
+
+<input type="radio" name="payment" value="cod">
+
+
+Cash on Delivery
+
+
+</label>
+
+
+
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- RIGHT -->
+
+
+<div>
+
+
+
+<div class="card summary-card">
+
+
+
+<div class="card-title">
+
+Price Details
+
+</div>
+
+
+
+
+
+<div class="summary-line">
+
+
+<span>
+
+Subtotal
+
+</span>
+
+
+<span id="subtotal">
+
+₹0
+
+</span>
+
+
+</div>
+
+
+
+
+
+<div class="summary-line">
+
+
+<span>
+
+Delivery Charges
+
+</span>
+
+
+<span>
+
+FREE
+
+</span>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="summary-total">
+
+
+<span>
+
+Total
+
+</span>
+
+
+<span id="total">
+
+₹0
+
+</span>
+
+
+</div>
+
+
+
+
+
+
+
+<button class="pay-btn" id="payBtn">
+
+
+Place Order
+
+
+</button>
+
+
+
+
+<div class="secure">
+
+
+🔒 Safe & Secure Payment
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<script>
+
+
+(function(){
+
+
+const items = JSON.parse(
+
+localStorage.getItem("checkoutItems")
+
+)||[];
+
+
+
+let total=0;
+
+
+
+
+const itemsBox=document.getElementById("items");
+
+const totalBox=document.getElementById("total");
+
+const subtotal=document.getElementById("subtotal");
+
+const payBtn=document.getElementById("payBtn");
+
+
+
+
+
+
+
+if(items.length===0){
+
+
+itemsBox.innerHTML=`
+
+<div class="empty">
+
+Your cart is empty 🛒
+
+</div>
+
+`;
+
+payBtn.disabled=true;
+
+return;
+
+}
+
+
+
+
+
+
+
+items.forEach(item=>{
+
+
+
+let qty=item.quantity || 1;
+
+
+let amount=item.price * qty;
+
+
+total+=amount;
+
+
+
+
+
+itemsBox.innerHTML +=`
+
+
+
+<div class="item">
+
+
+<div class="product-info">
+
+
+<div class="product-name">
+
+${item.name}
+
+</div>
+
+
+<div class="product-qty">
+
+Quantity : ${qty}
+
+</div>
+
+
+</div>
+
+
+
+<div class="product-price">
+
+₹${amount}
+
+</div>
+
+
+</div>
+
+
+`;
+
+
+
+});
+
+
+
+
+
+
+subtotal.innerHTML="₹"+total;
+
+
+totalBox.innerHTML="₹"+total;
+
+
+
+
+
+
+
+
+
+payBtn.onclick=function(){
+
+
+
+let payment=document.querySelector(
+
+'input[name="payment"]:checked'
+
+).value;
+
+
+
+
+
+localStorage.setItem(
+
+"checkoutTotal",
+
+total
+
+);
+
+
+
+localStorage.setItem(
+
+"paymentMethod",
+
+payment
+
+);
+
+
+
+
+alert(
+
+"Order placed using "+payment.toUpperCase()
+
+);
+
+
+
+window.location.href="success.html";
+
+
+
+};
+
+
+
+
+
+
+})();
+
+
+
+</script>
+
+
+
+
+
+</body>
+
+</html>
